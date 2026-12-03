@@ -20,6 +20,7 @@ export type Database = {
           key: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           key: string
@@ -43,6 +44,7 @@ export type Database = {
           referrer: string
           session_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_type: string
