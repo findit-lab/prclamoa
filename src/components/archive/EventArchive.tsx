@@ -1,6 +1,14 @@
 import { ArchiveTabs } from "@/components/ArchiveTabs";
 import { ArchiveCTA } from "@/components/archive/ArchiveCTA";
 import eventImages from "@/data/event-images.json";
+import eventMain from "@/assets/event-mood-inside-main.jpg.asset.json";
+import eventExterior3 from "@/assets/event-mood-inside-exterior-3.jpg.asset.json";
+import eventExterior5 from "@/assets/event-mood-inside-exterior-5.jpg.asset.json";
+import eventInterior3 from "@/assets/event-mood-inside-interior-3.jpg.asset.json";
+import eventInterior11 from "@/assets/event-mood-inside-interior-11.jpg.asset.json";
+import eventInterior18 from "@/assets/event-mood-inside-interior-18.jpg.asset.json";
+import eventPhotowallLee from "@/assets/event-mood-inside-photowall-lee.jpg.asset.json";
+import eventPhotowallJohn from "@/assets/event-mood-inside-photowall-john.jpg.asset.json";
 import { getArchiveCopy, getArchiveUI } from "@/data/archive";
 import type { Locale } from "@/i18n/config";
 
@@ -34,7 +42,19 @@ const CAPTIONS = [
 export function EventArchive({ locale = "ko" }: { locale?: Locale }) {
   const copy = getArchiveCopy(locale, "event");
   const ui = getArchiveUI(locale);
-  const imgs = eventImages;
+  const imgs = [
+    ...[
+      eventMain,
+      eventExterior3,
+      eventExterior5,
+      eventInterior3,
+      eventInterior11,
+      eventInterior18,
+      eventPhotowallLee,
+      eventPhotowallJohn,
+    ].map((asset) => ({ id: asset.asset_id, url: asset.url })),
+    ...eventImages.map((img) => ({ id: img.id, url: `/api/event/image/${img.id}` })),
+  ];
   const stripCount = 7;
   const polaroidCount = 14;
   const filmStrip = imgs.slice(0, stripCount);
@@ -121,7 +141,7 @@ export function EventArchive({ locale = "ko" }: { locale?: Locale }) {
                 className="relative w-[200px] md:w-[260px] aspect-[3/2] flex-shrink-0 bg-black overflow-hidden"
               >
                 <img
-                  src={`/api/event/image/${img.id}`}
+                  src={img.url}
                   alt={`CLAMOA event field sketch — strip frame ${i + 1}`}
                   loading="lazy"
                   decoding="async"
@@ -179,7 +199,7 @@ export function EventArchive({ locale = "ko" }: { locale?: Locale }) {
                 />
                 <div className="relative aspect-square overflow-hidden bg-black">
                   <img
-                    src={`/api/event/image/${img.id}`}
+                    src={img.url}
                     alt={`CLAMOA event field sketch — pinned frame ${frameNo}`}
                     loading="lazy"
                     decoding="async"
@@ -242,7 +262,7 @@ export function EventArchive({ locale = "ko" }: { locale?: Locale }) {
                   className="absolute bottom-0 right-0 w-2.5 h-2.5 border-b border-r border-neon-signal/80 z-10"
                 />
                 <img
-                  src={`/api/event/image/${img.id}`}
+                  src={img.url}
                   alt={`CLAMOA event field sketch — contact frame ${idx}`}
                   loading="lazy"
                   decoding="async"
