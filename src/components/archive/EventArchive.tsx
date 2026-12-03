@@ -42,8 +42,7 @@ const CAPTIONS = [
 export function EventArchive({ locale = "ko" }: { locale?: Locale }) {
   const copy = getArchiveCopy(locale, "event");
   const ui = getArchiveUI(locale);
-  const imgs = [
-    ...[
+  const newImgs = [
       eventMain,
       eventExterior3,
       eventExterior5,
@@ -52,14 +51,15 @@ export function EventArchive({ locale = "ko" }: { locale?: Locale }) {
       eventInterior18,
       eventPhotowallLee,
       eventPhotowallJohn,
-    ].map((asset) => ({ id: asset.asset_id, url: asset.url })),
-    ...eventImages.map((img) => ({ id: img.id, url: `/api/event/image/${img.id}` })),
-  ];
+  ].map((asset) => ({ id: asset.asset_id, url: asset.url }));
+  const oldImgs = eventImages.map((img) => ({ id: img.id, url: `/api/event/image/${img.id}` }));
+  const imgs = [...newImgs, ...oldImgs];
   const stripCount = 7;
   const polaroidCount = 14;
-  const filmStrip = imgs.slice(0, stripCount);
-  const polaroids = imgs.slice(stripCount, stripCount + polaroidCount);
-  const contact = imgs.slice(stripCount + polaroidCount);
+  const filmStrip = oldImgs.slice(0, stripCount);
+  // New event photos go first in the TAPED & PINNED scrapbook section
+  const polaroids = [...newImgs, ...oldImgs.slice(stripCount, stripCount + polaroidCount)];
+  const contact = oldImgs.slice(stripCount + polaroidCount);
 
   return (
     <main className="min-h-screen bg-surface text-deep-ink">
