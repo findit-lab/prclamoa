@@ -364,7 +364,7 @@ export function HomePage({ locale = "ko" }: { locale?: Locale }) {
                 </p>
                 <p className="text-body-md pl-6 max-w-lg whitespace-pre-line">
                   {
-                    t("CLAMOA는 서울 압구정 기반의 패션 PR 에이전시로, 셀럽 협찬, 스타일리스트 릴레이션, PPL, 인플루언서 캠페인, 바이럴 콘텐츠, 글로벌 유통 확장을\u00a0\n통합적으로 설계합니다.")
+                    t("CLAMOA는 서울 압구정 기반의 패션 PR 에이전시로, 셀럽 협찬, 스타일리스트 릴레이션, PPL, 인플루언서 캠페인, 바이럴 콘텐츠, 글로벌 유통 확장을 통합적으로 설계합니다.")
                   }
                 </p>
                 <div className="pl-6 flex flex-wrap gap-3 pt-2">
