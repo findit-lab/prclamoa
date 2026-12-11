@@ -34,6 +34,11 @@
     font-family: "Inter", "Noto Sans KR", sans-serif;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  p, li, blockquote {
+    text-wrap: pretty;
   }
   ::selection {
     background: #d9ff00;
@@ -72,23 +77,25 @@
   }
   .text-display-xl {
     font-family: "Inter Tight", "Black Han Sans", "Noto Sans KR", sans-serif;
-    font-size: clamp(48px, 11vw, 160px);
+    font-size: clamp(40px, 8vw, 120px);
     line-height: 0.9;
     letter-spacing: -0.035em;
     font-weight: 800;
     font-synthesis-weight: none;
     text-transform: uppercase;
     word-break: keep-all;
+    text-wrap: balance;
   }
   .text-headline-lg {
     font-family: "Inter Tight", "Black Han Sans", "Noto Sans KR", sans-serif;
-    font-size: clamp(32px, 6vw, 72px);
+    font-size: clamp(30px, 5vw, 64px);
     line-height: 1;
     letter-spacing: -0.035em;
     font-weight: 800;
     font-synthesis-weight: none;
     text-transform: uppercase;
     word-break: keep-all;
+    text-wrap: balance;
   }
   .text-headline-md {
     font-family: "Inter Tight", "Black Han Sans", "Noto Sans KR", sans-serif;
@@ -99,6 +106,7 @@
     font-synthesis-weight: none;
     text-transform: uppercase;
     word-break: keep-all;
+    text-wrap: balance;
   }
   .text-body-lg {
     font-size: clamp(15px, 1.6vw, 18px);
