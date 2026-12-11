@@ -407,9 +407,9 @@ export function HomePage({ locale = "ko" }: { locale?: Locale }) {
           className="overflow-hidden bg-surface text-deep-ink border-y-2 border-deep-ink py-5 md:py-7"
         >
           <div className="flex items-center justify-between gap-4 px-5 md:px-8 mb-4 md:mb-5 text-label-caps">
-            <span>CLAMOA® / SEOUL</span>
-            <span className="hidden sm:inline">PR / CULTURE / VISIBILITY</span>
-            <span>EST. IN APGUJEONG</span>
+            <span>{"\n"}</span>
+            <span className="hidden sm:inline">{"\n"}</span>
+            <span>{"\n"}</span>
           </div>
           <div aria-hidden="true" className="font-display uppercase whitespace-nowrap text-[clamp(48px,11vw,176px)] leading-[0.8] tracking-[-0.055em]">
             <div>FROM SHOWROOM</div>
