@@ -38,6 +38,7 @@ const dict: Record<string, string> = {
   "국내외 브랜드 글로벌 확장 지원": "Hỗ trợ mở rộng toàn cầu trong và ngoài nước",
   "셀럽 협찬부터 PPL, 인플루언서, 바이럴, 글로벌 확장 연계까지 —\n패션 브랜드의 인지도와 새로운 기회를 함께 만들어갑니다.": "Từ tài trợ người nổi tiếng đến PPL, influencer, viral và mở rộng toàn cầu —\nchúng tôi cùng xây dựng nhận diện và cơ hội mới cho thương hiệu thời trang.",
   "CLAMOA는 서울 압구정 기반의 패션 PR 에이전시로, 셀럽 협찬, 스타일리스트 릴레이션, PPL, 인플루언서 캠페인, 바이럴 콘텐츠, 글로벌 유통 확장을\u00a0\n통합적으로 설계합니다.": "CLAMOA là agency PR thời trang đặt tại Apgujeong, Seoul, thiết kế đồng bộ tài trợ người nổi tiếng, quan hệ stylist, PPL, chiến dịch influencer, nội dung viral và mở rộng phân phối toàn cầu\ntrong một chương trình thống nhất.",
+  "CLAMOA 압구정 패션 PR 쇼룸": "Showroom PR thời trang CLAMOA tại Apgujeong",
   "포트폴리오 보기": "Xem portfolio",
   "상담 문의하기": "Liên hệ tư vấn",
   "셀럽과\n스타일리스트가\n찾는 패션 PR 쇼룸": "Showroom PR thời trang\nnơi nghệ sĩ và stylist\ntìm đến",

@@ -57,6 +57,7 @@ import scopeEvent from "@/assets/scope-event.jpg.asset.json";
 import scopeAmbassador from "@/assets/scope-ambassador.jpg.asset.json";
 import { DraggableMarquee } from "@/components/DraggableMarquee";
 import { ContactForm } from "@/components/ContactForm";
+import heroShowroom from "@/assets/hero-showroom.jpg.asset.json";
 const STAR_IMAGES = [
   starAnyujin.url,
   starByunwooseok.url,
@@ -351,10 +352,20 @@ export function HomePage({ locale = "ko" }: { locale?: Locale }) {
 
       <main id="top" className="pt-24 md:pt-32">
         {/* Hero */}
-        <section className="px-5 md:px-16 mb-20 md:mb-40 reveal">
-          <div className="grid grid-cols-12 gap-6 items-end">
+        <section className="relative overflow-hidden bg-deep-ink text-surface px-5 md:px-16 py-16 md:py-28 mb-20 md:mb-40">
+          <img
+            src={heroShowroom.url}
+            alt={t("CLAMOA 압구정 패션 PR 쇼룸")}
+            width={1792}
+            height={1008}
+            fetchPriority="high"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+          <div aria-hidden="true" className="absolute inset-0 bg-linear-to-r from-deep-ink/90 via-deep-ink/70 to-deep-ink/40" />
+          <div className="relative grid grid-cols-12 gap-6 items-end reveal">
             <div className="col-span-12 md:col-span-8">
-              <span className="text-label-caps text-secondary block mb-8">FASHION PR AGENCY</span>
+              <span className="text-label-caps text-surface/80 block mb-8">FASHION PR AGENCY</span>
               <h1 className="text-display-xl uppercase mb-12 whitespace-pre-line">
                 FASHION PR,{"\n"}WE MAKE{"\n"}BRANDS VISIBLE
               </h1>
@@ -370,14 +381,14 @@ export function HomePage({ locale = "ko" }: { locale?: Locale }) {
                 <div className="pl-6 flex flex-wrap gap-3 pt-2">
                   <a
                     href="#portfolio"
-                    className="inline-flex items-center gap-2 bg-deep-ink text-neon-signal px-5 py-3 text-label-caps border-2 border-deep-ink hover:bg-neon-signal hover:text-deep-ink transition-all duration-300"
+                    className="inline-flex items-center gap-2 bg-neon-signal text-deep-ink px-5 py-3 text-label-caps border-2 border-neon-signal hover:bg-surface hover:border-surface transition-all duration-300"
                   >
                     {t("포트폴리오 보기")}
                     <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
                   </a>
                   <a
                     href="#contact"
-                    className="inline-flex items-center gap-2 bg-transparent text-deep-ink px-5 py-3 text-label-caps border-2 border-deep-ink hover:bg-deep-ink hover:text-neon-signal transition-all duration-300"
+                    className="inline-flex items-center gap-2 bg-transparent text-surface px-5 py-3 text-label-caps border-2 border-surface hover:bg-surface hover:text-deep-ink transition-all duration-300"
                   >
                     {t("상담 문의하기")}
                     <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
@@ -386,7 +397,7 @@ export function HomePage({ locale = "ko" }: { locale?: Locale }) {
               </div>
             </div>
             <div className="col-span-12 md:col-span-4">
-              <div className="border-2 border-deep-ink p-8 bg-neon-signal hover-lift shadow-[8px_8px_0px_0px_rgba(26,28,28,1)]">
+              <div className="border-2 border-deep-ink p-8 bg-neon-signal text-deep-ink hover-lift shadow-[8px_8px_0px_0px_rgba(26,28,28,1)]">
                 <span className="text-label-caps block mb-4">APGUJEONG RODEO · SEOUL</span>
                 <h2 className="text-headline-md uppercase whitespace-pre-line">
                   {t("셀럽과\n스타일리스트가\n찾는 패션 PR 쇼룸")}
