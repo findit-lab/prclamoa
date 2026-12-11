@@ -1,59 +1,19 @@
-# 메인 페이지에 무한 슬라이딩 이미지 마퀴(Marquee) 추가
+# 홈 첫 화면 배경 이미지 추가
 
-CLAMOA 착장 이미지 10장이 왼쪽 방향으로 끊김 없이 계속 흐르는 섹션을 메인 페이지에 구현합니다.
-
-## 구현 위치
-
-`src/routes/index.tsx` — Hero 섹션 바로 아래(또는 Featured Work 위)에 풀-블리드(full-bleed) 마퀴 섹션 신규 추가.
-
-## 동작 방식
-
-- 10장의 이미지를 하나의 트랙(`flex` row)에 배치하고, 끊김 없는 루프를 위해 **동일한 10장을 한 번 더 복제**해 총 20장을 렌더링.
-- CSS `@keyframes marquee` 로 `transform: translateX(0 → -50%)` 무한 반복 → 정확히 원본 1세트 길이만큼 이동하므로 이음새가 보이지 않음.
-- 속도: 약 60초/루프 (이미지가 천천히 우아하게 흐르는 에디토리얼 톤).
-- `hover` 시 `animation-play-state: paused` — 사용자가 이미지 응시 가능.
-- `prefers-reduced-motion` 사용자에게는 애니메이션 정지(접근성).
-
-## 디자인 톤 (기존 브랜드와 일관)
-
-- 배경: `bg-deep-ink`(검정) 풀-블리드 밴드, 위·아래 1px 보더로 브루탈리스트 구획감.
-- 섹션 상단 좌/우 라벨: `LATEST LOOKS — SS25` / `[ AUTO-SCROLL ]` (label-caps 스타일).
-- 이미지 카드: 세로형 3:4 비율, 높이 약 `clamp(320px, 38vw, 520px)`, 카드 간격 24px.
-- 이미지 필터: 기본 `grayscale(100%)`, hover 시 컬러로 전환 (기존 케이스스터디와 동일 무드).
-- 좌/우 끝에 `bg-deep-ink → transparent` 그라데이션 페이드 마스크로 자연스러운 fade-in/out.
+## 목표
+홈 첫 화면(현재 흰 배경)에 압구정 패션 PR 쇼룸 분위기의 새 이미지를 배경으로 넣어 CLAMOA를 대표하는 인상을 만듭니다. 문구와 버튼, 오른쪽 네온 카드는 그대로 둡니다.
 
 ## 이미지
+- 새로 1장 제작: 압구정의 미니멀한 패션 PR 쇼룸 내부. 행거에 걸린 의상, 콘크리트·흑백 톤, 자연광, 사람·글자·로고 없음. 가로형 고해상도.
+- 홈 색상(검정·아이보리·네온)과 어울리도록 차분한 흑백 계열로.
 
-사용자가 별도 이미지를 첨부하지 않았으므로, 우선 Unsplash 패션 이미지 10장을 hotlink 하여 자리잡습니다(기존 섹션과 동일 방식). 추후 실제 클라모아 착장 사진으로 손쉽게 교체 가능하도록 **이미지 URL 배열(`marqueeImages`)을 컴포넌트 상단 상수로 분리**.
+## 화면 구성
+- 첫 화면 전체에 이미지를 꽉 차게 깔고, 위에 어두운 반투명 막을 덮어 제목을 밝은 색으로 읽히게 함.
+- 제목·설명·버튼 색을 밝은 배경용에서 어두운 배경용으로 바꿈(네온 강조선, 네온 카드 유지).
+- PC·모바일 모두 확인, 6개 언어 홈에 동일 적용.
 
-## 기술 디테일
-
-- 신규 CSS는 `src/styles.css` 의 `@layer utilities` 뒤에 추가:
-  ```css
-  @keyframes marquee {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
-    }
-  }
-  .marquee-track {
-    animation: marquee 60s linear infinite;
-    will-change: transform;
-  }
-  .marquee-track:hover {
-    animation-play-state: paused;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .marquee-track {
-      animation: none;
-    }
-  }
-  ```
-- `index.tsx` 에 `<section>` 추가 — 외곽 `overflow-hidden`, 내부 `flex w-max marquee-track`, 이미지 배열을 `[...imgs, ...imgs].map(...)`.
-
-## 확인 사항
-
-1. 이 위치(Hero 바로 아래)에 추가하면 될까요, 아니면 다른 섹션 사이를 원하시나요?
-2. 지금은 Unsplash 임시 이미지 10장으로 진행해도 될까요? (이후 실제 이미지 URL을 주시면 교체)
+## Technical details
+- `lovable image generate`로 생성 → `lovable-assets create`로 `src/assets/hero-showroom.jpg.asset.json` 저장.
+- `HomePage.tsx` Hero `<section>`을 `relative overflow-hidden`으로, `<img>` absolute `object-cover` + `fetchpriority="high"`(첫 화면이라 lazy 금지), 위에 `bg-deep-ink/60` 오버레이; 텍스트 `text-surface`, 버튼 테두리/색 대비 조정.
+- 기존 `reveal`은 유지, alt 텍스트는 장식용이 아니라 "CLAMOA 압구정 패션 PR 쇼룸".
+- Playwright로 1280·390 폭 스크린샷 확인, 빌드 로그 확인, 커밋. 게시는 하지 않음.
