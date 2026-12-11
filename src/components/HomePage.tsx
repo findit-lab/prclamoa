@@ -136,13 +136,7 @@ export function HomePage({ locale = "ko" }: { locale?: Locale }) {
         }
       }
       if (navRef.current) {
-        if (scrolled > 50) {
-          navRef.current.classList.add("py-4", "backdrop-blur-md");
-          navRef.current.classList.remove("py-6");
-        } else {
-          navRef.current.classList.add("py-6");
-          navRef.current.classList.remove("py-4", "backdrop-blur-md");
-        }
+        navRef.current.classList.toggle("backdrop-blur-md", scrolled > 50);
       }
     };
     window.addEventListener("scroll", onScroll);
@@ -286,7 +280,7 @@ export function HomePage({ locale = "ko" }: { locale?: Locale }) {
       {/* Nav */}
       <nav
         ref={navRef}
-        className="fixed top-0 w-full z-50 bg-surface/95 border-b border-deep-ink flex justify-between items-center px-5 md:px-16 py-5 md:py-6 transition-all duration-500"
+        className="fixed top-0 w-full z-50 h-[66px] md:h-[82px] bg-surface/95 border-b border-deep-ink flex justify-between items-center px-5 md:px-16 transition-all duration-500"
       >
         <Link to={LOCALE_HOME[locale]} className="block" aria-label="CLAMOA logo">
           <img
@@ -350,9 +344,9 @@ export function HomePage({ locale = "ko" }: { locale?: Locale }) {
         )}
       </nav>
 
-      <main id="top" className="pt-24 md:pt-32">
+      <main id="top" className="pt-[66px] md:pt-[82px]">
         {/* Hero */}
-        <section className="relative overflow-hidden bg-deep-ink text-surface px-5 md:px-16 py-16 md:py-28 mb-20 md:mb-40">
+        <section className="relative overflow-hidden bg-deep-ink text-surface px-5 md:px-16 py-16 md:py-28">
           <img
             src={heroShowroom.url}
             alt={t("CLAMOA 압구정 패션 PR 쇼룸")}
@@ -407,8 +401,26 @@ export function HomePage({ locale = "ko" }: { locale?: Locale }) {
           </div>
         </section>
 
+        {/* Big Typography Bridge */}
+        <section
+          aria-label="CLAMOA — From showroom to spotlight"
+          className="overflow-hidden bg-surface text-deep-ink border-y-2 border-deep-ink py-5 md:py-7"
+        >
+          <div className="flex items-center justify-between gap-4 px-5 md:px-8 mb-4 md:mb-5 text-label-caps">
+            <span>CLAMOA® / SEOUL</span>
+            <span className="hidden sm:inline">PR / CULTURE / VISIBILITY</span>
+            <span>EST. IN APGUJEONG</span>
+          </div>
+          <div aria-hidden="true" className="font-display uppercase whitespace-nowrap text-[clamp(48px,11vw,176px)] leading-[0.8] tracking-[-0.055em]">
+            <div>FROM SHOWROOM</div>
+            <div className="mt-[0.12em] text-surface [-webkit-text-stroke:1.5px_var(--color-deep-ink)]">
+              TO <span className="bg-neon-signal text-deep-ink [-webkit-text-stroke:0px] px-[0.055em]">SPOTLIGHT</span>
+            </div>
+          </div>
+        </section>
+
         {/* Auto-scrolling Looks Marquee */}
-        <section className="bg-deep-ink text-surface border-y-2 border-deep-ink py-10 md:py-14 mb-20 md:mb-40 overflow-hidden">
+        <section className="bg-deep-ink text-surface border-b-2 border-deep-ink py-10 md:py-14 mb-20 md:mb-40 overflow-hidden">
           <div className="flex justify-between items-center px-5 md:px-16 mb-8">
             <span className="text-label-caps text-neon-signal">STAR PORTFOLIO</span>
           </div>
