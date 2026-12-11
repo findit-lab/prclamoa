@@ -1,0 +1,4 @@
+# Project decisions
+- Emit WebSite JSON-LD through the shared home head helper, with a stable domain-level ID and publisher reference, so locale homes describe one website.
+- Keep AI discovery summaries factual and limited to public content; llms files are optional discovery aids, not ranking guarantees.
+- Keep the SEO HTTP audit in scripts and read-only: it never submits forms, writes live data, or equates HTTP reachability with Google indexing.

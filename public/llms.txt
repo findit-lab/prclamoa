@@ -57,5 +57,7 @@ CLAMOA(클라모아)는 패션·라이프스타일 브랜드의 문화적 가시
 
 ## Optional
 
+- [Company summary](https://clamoa.com/llms-full.txt): 공개 서비스와 문의 정보를 모은 선택적 요약.
+
 - [Privacy](https://clamoa.com/privacy): 개인정보 처리방침.
 - [Terms](https://clamoa.com/terms): 서비스 이용약관.

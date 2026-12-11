@@ -1,3 +1,4 @@
+import { websiteSchema } from "@/lib/schema";
 import {
   LOCALE_REGISTRY,
   homeAlternateLinks,
@@ -66,5 +67,9 @@ export function homeHead(locale: Locale) {
     ],
 
     links: [{ rel: "canonical", href: url }, ...homeAlternateLinks()],
+    scripts: [{
+      type: "application/ld+json" as const,
+      children: JSON.stringify(websiteSchema),
+    }],
   };
 }

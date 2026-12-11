@@ -25,6 +25,17 @@ export const organizationSchema = {
   telephone: "+82-507-1322-0092",
 };
 
+/** One domain-level website identity shared by all locale home pages. */
+export const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  url: `${SITE_URL}/`,
+  name: "CLAMOA",
+  alternateName: "클라모아",
+  publisher: { "@id": `${SITE_URL}/#organization` },
+};
+
 export const localBusinessSchema = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
