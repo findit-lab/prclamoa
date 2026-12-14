@@ -5,6 +5,7 @@ category: "TREND"
 status: published
 publishedAt: 2026-12-14
 updatedAt: 2026-12-14
+thumbnail: "/images/blog/jelly-shoes-trend-2026/jelly-shoes-cover.jpg"
 ---
 
 2026년을 대표하는 패션 소재는 '젤리'였습니다. 글로벌 쇼핑 플랫폼 리스트(Lyst)는 연말 리포트에서 젤리를 올해의 소재로 꼽았고, 국내 소셜 채널에서는 젤리슈즈 언급량이 1년 사이 188% 늘었습니다. 2000년대 놀이터에서 신던 반투명 플라스틱 신발이 끌로에와 로에베의 런웨이, 스킴스의 히트 상품, H&M과 자라의 매장을 동시에 차지한 한 해를 숫자로 정리했습니다.

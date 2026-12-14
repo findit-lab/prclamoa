@@ -114,7 +114,18 @@ function InsightsPage() {
                       {post.category}
                     </span>
                   </div>
-                  <div className="col-span-12 md:col-span-8">
+                  {post.thumbnail && (
+                    <div className="col-span-12 md:col-span-3">
+                      <img
+                        src={post.thumbnail}
+                        alt={post.title}
+                        width={1600}
+                        height={900}
+                        className="aspect-video w-full border border-deep-ink/15 object-cover"
+                      />
+                    </div>
+                  )}
+                  <div className={post.thumbnail ? "col-span-12 md:col-span-5" : "col-span-12 md:col-span-8"}>
                     <h2 className="text-headline-md mb-3 group-hover:text-neon-signal transition-colors">
                       {post.title}
                     </h2>

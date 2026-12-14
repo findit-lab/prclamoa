@@ -51,6 +51,15 @@ export function BlogIndexPage({ locale }: { locale: BlogLocale }) {
                 className="flex h-full flex-col justify-between p-8 md:p-10 hover:bg-neon-signal transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-deep-ink"
               >
                 <div>
+                  {post.thumbnail && (
+                    <img
+                      src={post.thumbnail}
+                      alt={post.title}
+                      width={1600}
+                      height={900}
+                      className="mb-6 aspect-video w-full border border-deep-ink/15 object-cover"
+                    />
+                  )}
                   <span className="text-label-caps text-secondary block mb-4">{post.category}</span>
                   <h2 className="text-headline-md mb-4 leading-snug">{post.title}</h2>
                   <p className="text-body-md text-secondary leading-relaxed">{post.excerpt}</p>

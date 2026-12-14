@@ -35,6 +35,7 @@ publishedAt: 2026-12-14
 updatedAt: 2026-12-14
 serviceSlug: celebrity-seeding # 선택; 실제 서비스 slug만 가능
 serviceLabel: "셀럽 협찬(Celebrity Seeding)" # serviceSlug가 있으면 필수
+thumbnail: "/images/blog/example/cover.jpg" # 선택; 목록 썸네일
 ---
 ```
 
@@ -43,6 +44,7 @@ serviceLabel: "셀럽 협찬(Celebrity Seeding)" # serviceSlug가 있으면 필�
 - 본문 첫 문단으로 시작하고 `##` 소제목을 하나 이상 씁니다. 본문에 `#` H1은 쓰지 않습니다. 페이지 제목이 유일한 H1입니다.
 - 문단, H2/H3, 목록, 굵은 글씨, 링크, 인용, 이미지를 지원합니다. 원시 HTML은 허용하지 않습니다.
 - 링크는 `https://`, `/`, `#`, `mailto:`만 사용합니다. 이미지는 `https://` 또는 `/`로 시작하고 대체 텍스트가 필요합니다.
+- `thumbnail`을 지정하면 블로그 목록 카드에 16:9 썸네일로 표시합니다. 실제 존재하는 이미지의 `/` 경로 또는 `https://` URL을 사용합니다.
 - 실제로 확인하지 않은 고객사, 성과, 수치, 날짜, 외부 인용을 만들지 않습니다. `updatedAt`은 내용을 실제로 고친 날짜에만 변경합니다.
 - 각 언어는 자동 번역본을 그대로 쓰지 말고 해당 언어의 제목·요약·본문·서비스명을 작성합니다. 같은 slug의 번역 글이 있는 언어끼리만 hreflang으로 연결됩니다.
 

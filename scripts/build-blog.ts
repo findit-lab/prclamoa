@@ -1,12 +1,6 @@
 import { readdir, readFile, writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
-import { compileMarkdownPosts, MARKDOWN_LOCALES, type MarkdownInput, type MarkdownLocale } from "./blog-compiler";
-import { legacyInsights } from "../src/data/insights";
-import en from "../src/data/blog/en";
-import ja from "../src/data/blog/ja";
-import zh from "../src/data/blog/zh";
-import vi from "../src/data/blog/vi";
-import th from "../src/data/blog/th";
+import { compileMarkdownPosts, MARKDOWN_LOCALES, type MarkdownInput } from "./blog-compiler";
 
 const root = process.cwd();
 const contentRoot = path.join(root, "content", "blog");
@@ -32,11 +26,7 @@ for (const locale of MARKDOWN_LOCALES) {
   }
 }
 
-const legacy: Record<MarkdownLocale, { slug: string }[]> = { ko: legacyInsights, en, ja, zh, vi, th };
-const reservedSlugs = Object.fromEntries(
-  MARKDOWN_LOCALES.map((locale) => [locale, new Set(legacy[locale].map((post) => post.slug))]),
-) as Record<MarkdownLocale, ReadonlySet<string>>;
-const result = compileMarkdownPosts(inputs, reservedSlugs);
+const result = compileMarkdownPosts(inputs);
 
 if (result.errors.length > 0) {
   console.error(`Blog validation failed with ${result.errors.length} error(s):`);

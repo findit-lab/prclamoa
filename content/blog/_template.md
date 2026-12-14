@@ -7,6 +7,7 @@ publishedAt: 2026-12-14
 updatedAt: 2026-12-14
 serviceSlug: celebrity-seeding
 serviceLabel: "셀럽 협찬(Celebrity Seeding)"
+thumbnail: "/images/blog/example/cover.jpg" # 선택; 목록 썸네일
 ---
 
 첫 문단에서 독자의 질문에 직접 답합니다. 이 파일은 템플릿이며 공개되지 않습니다.

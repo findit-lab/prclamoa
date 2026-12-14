@@ -12,6 +12,7 @@ export type MarkdownPost = {
   updated: string;
   serviceSlug?: string;
   serviceLabel?: string;
+  thumbnail?: string;
   body: string;
 };
 
@@ -27,6 +28,7 @@ const ALLOWED_FIELDS = new Set([
   ...REQUIRED_FIELDS,
   "serviceSlug",
   "serviceLabel",
+  "thumbnail",
 ]);
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -110,6 +112,9 @@ export function parseMarkdownPost(input: MarkdownInput): {
   if (!data.serviceSlug && data.serviceLabel) {
     errors.push(`${file}: serviceLabel requires serviceSlug.`);
   }
+  if (data.thumbnail && !safeMarkdownDestination(data.thumbnail, true)) {
+    errors.push(`${file}: thumbnail must use an absolute https URL or a root-relative path.`);
+  }
 
   const body = source.slice(match[0].length).trim();
   const status = data.status === "published" ? "published" : "draft";
@@ -146,6 +151,7 @@ export function parseMarkdownPost(input: MarkdownInput): {
     published: data.publishedAt!,
     updated: data.updatedAt!,
     ...(data.serviceSlug ? { serviceSlug: data.serviceSlug, serviceLabel: data.serviceLabel! } : {}),
+    ...(data.thumbnail ? { thumbnail: data.thumbnail } : {}),
     body,
   };
   return { post, status, errors };

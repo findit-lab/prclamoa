@@ -13,6 +13,8 @@ type BlogPostBase = {
   /** Slug under /services/<slug> this post is tied to, if any. */
   serviceSlug?: string;
   serviceLabel?: string;
+  /** Optional list thumbnail; root-relative or absolute HTTPS image URL. */
+  thumbnail?: string;
 };
 
 export type BlogPost = BlogPostBase & (
@@ -31,14 +33,3 @@ export type BlogPost = BlogPostBase & (
       takeaway?: never;
     }
 );
-
-export const BLOG_SLUGS = [
-  "korea-celebrity-seeding-guide",
-  "showroom-and-stylist-relations",
-  "ppl-vs-celebrity-seeding",
-  "influencer-pr-for-fashion-brands",
-  "global-expansion-with-korean-pr",
-  "offline-event-pr-playbook",
-] as const;
-
-export type BlogSlug = (typeof BLOG_SLUGS)[number];

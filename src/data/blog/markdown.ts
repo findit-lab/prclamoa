@@ -10,5 +10,6 @@ export type MarkdownPost = {
   updated: string;
   serviceSlug?: string;
   serviceLabel?: string;
+  thumbnail?: string;
   body: string;
 };

@@ -37,6 +37,15 @@ describe("Markdown blog compiler", () => {
     expect(result.post?.published).toBe("2026-12-14");
   });
 
+  test("preserves a safe thumbnail and rejects an unsafe thumbnail URL", () => {
+    const accepted = parseMarkdownPost(input({ source: input().source.replace("updatedAt: 2026-12-14\n", 'updatedAt: 2026-12-14\nthumbnail: "/images/blog/showroom/cover.jpg"\n') }));
+    expect(accepted.errors).toEqual([]);
+    expect(accepted.post?.thumbnail).toBe("/images/blog/showroom/cover.jpg");
+
+    const rejected = parseMarkdownPost(input({ source: input().source.replace("updatedAt: 2026-12-14\n", 'updatedAt: 2026-12-14\nthumbnail: "javascript:alert(1)"\n') }));
+    expect(rejected.errors.some((error) => error.includes("thumbnail must use"))).toBe(true);
+  });
+
   test("excludes a valid draft from all generated public posts", () => {
     const draft = input({ source: input().source.replace("status: published", "status: draft") });
     const result = compileMarkdownPosts([draft]);
