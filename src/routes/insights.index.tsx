@@ -3,6 +3,8 @@ import { SubPageNav } from "@/components/SubPageNav";
 import { useEffect } from "react";
 import { insights } from "@/data/insights";
 import { trackSiteEvent, usePageView } from "@/lib/event-tracking";
+import { BLOG_LOCALES } from "@/data/blog";
+import { LOCALE_REGISTRY, SITE_URL } from "@/i18n/config";
 
 export const Route = createFileRoute("/insights/")({
   head: () => ({
@@ -21,7 +23,16 @@ export const Route = createFileRoute("/insights/")({
       },
       { property: "og:url", content: "https://clamoa.com/insights" },
     ],
-    links: [{ rel: "canonical", href: "https://clamoa.com/insights" }],
+    links: [
+      { rel: "canonical", href: "https://clamoa.com/insights" },
+      { rel: "alternate", hreflang: "ko", href: `${SITE_URL}/insights` },
+      ...BLOG_LOCALES.map((locale) => ({
+        rel: "alternate",
+        hreflang: LOCALE_REGISTRY[locale].bcp47,
+        href: `${SITE_URL}/${locale}/journal`,
+      })),
+      { rel: "alternate", hreflang: "x-default", href: `${SITE_URL}/en/journal` },
+    ],
   }),
   component: InsightsPage,
 });
@@ -49,14 +60,13 @@ function InsightsPage() {
             ["SERVICES", "/services"],
             ["CASE STUDIES", "/case-studies"],
             ["PROCESS", "/process"],
-            ["INSIGHTS", "/insights"],
             ["FAQ", "/faq"],
             ["CONTACT", "/contact"],
           ].map(([l, h]) => (
             <Link
               key={l}
               to={h}
-              className={`text-label-caps hover:text-neon-signal transition-colors duration-200 ${h === "/insights" ? "text-deep-ink" : "text-secondary"}`}
+              className="text-label-caps text-secondary hover:text-neon-signal transition-colors duration-200"
             >
               {l}
             </Link>
@@ -139,6 +149,9 @@ function InsightsPage() {
         <div className="mt-12 pt-8 border-t border-deep-ink/20 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <p className="text-body-md text-secondary">© 2026 CLAMOA AGENCY. ALL RIGHTS RESERVED.</p>
           <div className="flex gap-6">
+            <Link to="/insights" className="text-label-caps text-secondary hover:text-deep-ink transition-colors">
+              BLOG
+            </Link>
             <Link
               to="/privacy"
               className="text-label-caps text-secondary hover:text-deep-ink transition-colors"

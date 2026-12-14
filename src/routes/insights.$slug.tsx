@@ -3,6 +3,9 @@ import { SubPageNav } from "@/components/SubPageNav";
 import { useEffect } from "react";
 import { getInsightBySlug, insights } from "@/data/insights";
 import { SITE_URL, breadcrumbSchema } from "@/lib/schema";
+import { BlogMarkdown } from "@/components/BlogMarkdown";
+import { BLOG_LOCALES, getPost } from "@/data/blog";
+import { LOCALE_REGISTRY } from "@/i18n/config";
 
 export const Route = createFileRoute("/insights/$slug")({
   loader: ({ params }) => {
@@ -19,14 +22,33 @@ export const Route = createFileRoute("/insights/$slug")({
       meta: [
         { title },
         { name: "description", content: desc },
-        // TEMP: remove when article body is written (SEO P1)
-        { name: "robots", content: "noindex, follow" },
+        // TEMP: legacy summary-only insights stay noindex; complete Markdown posts are indexable.
+        ...(post?.body ? [] : [{ name: "robots", content: "noindex, follow" }]),
         { property: "og:title", content: title },
         { property: "og:description", content: desc },
         { property: "og:url", content: url },
         { property: "og:type", content: "article" },
+        ...(post?.body && post.published ? [{ property: "article:published_time", content: post.published }] : []),
+        ...(post?.body && post.updated ? [{ property: "article:modified_time", content: post.updated }] : []),
       ],
-      links: [{ rel: "canonical", href: url }],
+      links: [
+        { rel: "canonical", href: url },
+        ...(post?.body && BLOG_LOCALES.some((locale) => getPost(locale, params.slug))
+          ? [
+              { rel: "alternate", hreflang: "ko", href: url },
+              ...BLOG_LOCALES.filter((locale) => getPost(locale, params.slug)).map((locale) => ({
+                rel: "alternate",
+                hreflang: LOCALE_REGISTRY[locale].bcp47,
+                href: `${SITE_URL}/${locale}/journal/${params.slug}`,
+              })),
+              {
+                rel: "alternate",
+                hreflang: "x-default",
+                href: getPost("en", params.slug) ? `${SITE_URL}/en/journal/${params.slug}` : url,
+              },
+            ]
+          : []),
+      ],
       scripts: [
         {
           type: "application/ld+json",
@@ -53,6 +75,7 @@ export const Route = createFileRoute("/insights/$slug")({
               },
             },
             articleSection: post?.category,
+            ...(post?.body ? { inLanguage: "ko-KR", datePublished: post.published, dateModified: post.updated } : {}),
           }),
         },
         {
@@ -125,7 +148,6 @@ function InsightDetail() {
             ["SERVICES", "/services"],
             ["CASE STUDIES", "/case-studies"],
             ["PROCESS", "/process"],
-            ["INSIGHTS", "/insights"],
             ["FAQ", "/faq"],
             ["CONTACT", "/contact"],
           ].map(([l, h]) => (
@@ -163,14 +185,18 @@ function InsightDetail() {
           </div>
         </section>
 
-        {/* Body (placeholder skeleton) */}
+        {/* Article body */}
         <article className="px-5 md:px-16 pb-20 md:pb-32 reveal">
           <div className="grid grid-cols-12 gap-6">
             <div className="col-span-12 md:col-span-8 md:col-start-1 space-y-8 border-t-2 border-deep-ink pt-12">
-              <div className="space-y-4">
-                <h2 className="text-headline-md uppercase">요약</h2>
-                <p className="text-body-md leading-relaxed">{post.excerpt}</p>
-              </div>
+              {post.body ? (
+                <BlogMarkdown content={post.body} />
+              ) : (
+                <div className="space-y-4">
+                  <h2 className="text-headline-md uppercase">요약</h2>
+                  <p className="text-body-md leading-relaxed">{post.excerpt}</p>
+                </div>
+              )}
             </div>
 
             {/* Sidebar — related service + insights */}
@@ -252,6 +278,9 @@ function InsightDetail() {
         <div className="mt-12 pt-8 border-t border-deep-ink/20 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <p className="text-body-md text-secondary">© 2026 CLAMOA AGENCY. ALL RIGHTS RESERVED.</p>
           <div className="flex gap-6">
+            <Link to="/insights" className="text-label-caps text-secondary hover:text-deep-ink transition-colors">
+              BLOG
+            </Link>
             <Link
               to="/privacy"
               className="text-label-caps text-secondary hover:text-deep-ink transition-colors"

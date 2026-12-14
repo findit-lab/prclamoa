@@ -300,14 +300,6 @@ export function HomePage({ locale = "ko" }: { locale?: Locale }) {
               {l}
             </a>
           ))}
-          {locale !== "ko" && (
-            <Link
-              to={LOCALE_JOURNAL[locale as "en" | "ja" | "zh" | "vi" | "th"]}
-              className="text-label-caps hover:text-neon-signal transition-colors duration-200"
-            >
-              JOURNAL
-            </Link>
-          )}
           <LanguageSwitcher locale={locale} />
         </div>
         <div className="flex md:hidden items-center gap-2">
@@ -332,14 +324,6 @@ export function HomePage({ locale = "ko" }: { locale?: Locale }) {
                 {l}
               </a>
             ))}
-            {locale !== "ko" && (
-              <Link
-                to={LOCALE_JOURNAL[locale as "en" | "ja" | "zh" | "vi" | "th"]}
-                className="text-label-caps px-6 py-5 border-t border-deep-ink/20 hover:bg-neon-signal"
-              >
-                JOURNAL
-              </Link>
-            )}
           </div>
         )}
       </nav>
@@ -984,6 +968,15 @@ export function HomePage({ locale = "ko" }: { locale?: Locale }) {
           </Link>
           <Link to="/terms" className="text-body-md hover:text-neon-signal transition-colors">
             TERMS
+          </Link>
+        </div>
+        <div className="col-span-6 md:col-span-2 flex flex-col gap-4 reveal">
+          <span className="text-label-caps text-secondary">CONTENT</span>
+          <Link
+            to={locale === "ko" ? "/insights" : LOCALE_JOURNAL[locale]}
+            className="text-body-md hover:text-neon-signal transition-colors"
+          >
+            BLOG
           </Link>
         </div>
         <div className="col-span-12 md:col-span-4 flex flex-col justify-end items-start md:items-end gap-3 mt-12 md:mt-0 reveal">

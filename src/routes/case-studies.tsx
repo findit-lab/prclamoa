@@ -258,6 +258,9 @@ function CaseStudiesPage() {
         <div className="mt-12 pt-8 border-t border-deep-ink/20 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <p className="text-body-md text-secondary">© 2026 CLAMOA AGENCY. ALL RIGHTS RESERVED.</p>
           <div className="flex gap-6">
+            <Link to="/insights" className="text-label-caps text-secondary hover:text-deep-ink transition-colors">
+              BLOG
+            </Link>
             <Link
               to="/privacy"
               className="text-label-caps text-secondary hover:text-deep-ink transition-colors"

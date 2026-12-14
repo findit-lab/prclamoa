@@ -3,7 +3,7 @@ export type BlogSection = {
   paragraphs: string[];
 };
 
-export type BlogPost = {
+type BlogPostBase = {
   slug: string;
   title: string;
   excerpt: string;
@@ -13,10 +13,24 @@ export type BlogPost = {
   /** Slug under /services/<slug> this post is tied to, if any. */
   serviceSlug?: string;
   serviceLabel?: string;
-  intro: string;
-  sections: BlogSection[];
-  takeaway: string;
 };
+
+export type BlogPost = BlogPostBase & (
+  | {
+      intro: string;
+      sections: BlogSection[];
+      takeaway: string;
+      body?: never;
+      published?: string;
+    }
+  | {
+      body: string;
+      published: string;
+      intro?: never;
+      sections?: never;
+      takeaway?: never;
+    }
+);
 
 export const BLOG_SLUGS = [
   "korea-celebrity-seeding-guide",

@@ -4,6 +4,7 @@ import zh from "./zh";
 import vi from "./vi";
 import th from "./th";
 import type { BlogPost } from "./types";
+import { GENERATED_MARKDOWN_POSTS } from "./generated";
 
 export type { BlogPost, BlogSection } from "./types";
 
@@ -11,7 +12,13 @@ export type { BlogPost, BlogSection } from "./types";
 export const BLOG_LOCALES = ["en", "ja", "zh", "vi", "th"] as const;
 export type BlogLocale = (typeof BLOG_LOCALES)[number];
 
-export const BLOG: Record<BlogLocale, BlogPost[]> = { en, ja, zh, vi, th };
+export const BLOG: Record<BlogLocale, BlogPost[]> = {
+  en: [...GENERATED_MARKDOWN_POSTS.en, ...en],
+  ja: [...GENERATED_MARKDOWN_POSTS.ja, ...ja],
+  zh: [...GENERATED_MARKDOWN_POSTS.zh, ...zh],
+  vi: [...GENERATED_MARKDOWN_POSTS.vi, ...vi],
+  th: [...GENERATED_MARKDOWN_POSTS.th, ...th],
+};
 
 export function getPosts(locale: BlogLocale): BlogPost[] {
   return BLOG[locale];

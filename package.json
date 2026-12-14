@@ -5,9 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev",
+    "prebuild": "bun run blog:build",
     "build": "vite build",
+    "prebuild:dev": "bun run blog:build",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
+    "blog:new": "bun scripts/new-blog.ts",
+    "blog:build": "bun scripts/build-blog.ts",
+    "blog:check": "bun scripts/build-blog.ts --check",
     "lint": "eslint .",
     "format": "prettier --write ."
   },
@@ -54,6 +59,7 @@
     "embla-carousel-react": "^8.6.0",
     "input-otp": "^1.4.2",
     "lucide-react": "^0.575.0",
+    "markdown-to-jsx": "^9.11.0",
     "react": "^19.2.0",
     "react-day-picker": "^9.14.0",
     "react-dom": "^19.2.0",

@@ -1,5 +1,6 @@
 import { LOCALE_REGISTRY, SITE_URL, socialImageMeta } from "./config";
 import { BLOG_LOCALES, BLOG_UI, getPost, type BlogLocale, type BlogPost } from "@/data/blog";
+import { getInsightBySlug } from "@/data/insights";
 
 
 const LOGO_URL = `${SITE_URL}/__l5e/assets-v1/085b2230-7ab0-414e-abd3-c2dcbc1ed4a5/clamoa-logo.png`;
@@ -14,13 +15,15 @@ export function blogPostUrl(locale: BlogLocale, slug: string) {
 
 function alternates(make: (l: BlogLocale) => string, hasPost: (l: BlogLocale) => boolean) {
   const live = BLOG_LOCALES.filter(hasPost);
+  const defaultLocale = live.includes("en") ? "en" : live[0];
+  if (!defaultLocale) return [];
   return [
     ...live.map((l) => ({
       rel: "alternate" as const,
       hreflang: LOCALE_REGISTRY[l].bcp47,
       href: make(l),
     })),
-    { rel: "alternate" as const, hreflang: "x-default", href: make("en") },
+    { rel: "alternate" as const, hreflang: "x-default", href: make(defaultLocale) },
   ];
 }
 
@@ -46,6 +49,7 @@ export function blogIndexHead(locale: BlogLocale) {
     ],
     links: [
       { rel: "canonical", href: url },
+      { rel: "alternate", hreflang: "ko", href: `${SITE_URL}/insights` },
       ...alternates((l) => blogIndexUrl(l), () => true),
     ],
     scripts: [
@@ -60,6 +64,7 @@ export function blogIndexHead(locale: BlogLocale) {
           inLanguage: LOCALE_REGISTRY[locale].bcp47,
           publisher: {
             "@type": "Organization",
+            "@id": `${SITE_URL}/#organization`,
             name: "CLAMOA",
             url: SITE_URL,
             logo: { "@type": "ImageObject", url: LOGO_URL },
@@ -91,6 +96,8 @@ export function blogPostHead(locale: BlogLocale, slug: string, post?: BlogPost) 
       { property: "og:url", content: url },
       { property: "og:type", content: "article" },
       { property: "og:locale", content: LOCALE_REGISTRY[locale].ogLocale },
+      ...(post.published ? [{ property: "article:published_time", content: post.published }] : []),
+      { property: "article:modified_time", content: post.updated },
       ...socialImageMeta(locale),
       { name: "twitter:card", content: "summary_large_image" },
 
@@ -103,6 +110,9 @@ export function blogPostHead(locale: BlogLocale, slug: string, post?: BlogPost) 
         (l) => blogPostUrl(l, slug),
         (l) => Boolean(getPost(l, slug)),
       ),
+      ...(getInsightBySlug(slug)?.body
+        ? [{ rel: "alternate" as const, hreflang: "ko", href: `${SITE_URL}/insights/${slug}` }]
+        : []),
     ],
     scripts: [
       {
@@ -115,11 +125,13 @@ export function blogPostHead(locale: BlogLocale, slug: string, post?: BlogPost) 
           url,
           mainEntityOfPage: url,
           inLanguage: LOCALE_REGISTRY[locale].bcp47,
+          ...(post.published ? { datePublished: post.published } : {}),
           dateModified: post.updated,
           articleSection: post.category,
-          author: { "@type": "Organization", name: "CLAMOA", url: SITE_URL },
+          author: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "CLAMOA", url: SITE_URL },
           publisher: {
             "@type": "Organization",
+            "@id": `${SITE_URL}/#organization`,
             name: "CLAMOA",
             logo: { "@type": "ImageObject", url: LOGO_URL },
           },

@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { BLOG_UI, getPosts, type BlogLocale, type BlogPost } from "@/data/blog";
 import { usePageView } from "@/lib/event-tracking";
+import { BlogMarkdown } from "@/components/BlogMarkdown";
 
 const LOCALE_HOME = { en: "/en", ja: "/ja", zh: "/zh", vi: "/vi", th: "/th" } as const;
 const LOCALE_POST = {
@@ -53,28 +54,36 @@ export function BlogPostPage({ locale, post }: { locale: BlogLocale; post: BlogP
 
         <div className="grid grid-cols-12 gap-8">
           <article className="col-span-12 space-y-14 border-t-2 border-deep-ink pt-9 md:col-span-8 md:space-y-12 md:pt-12">
-            <p className="text-[17px] leading-[1.75] md:text-body-md md:leading-relaxed">{post.intro}</p>
-            {post.sections.map((s) => (
-              <section key={s.heading} className="border-t border-deep-ink/15 pt-8 md:border-0 md:pt-0">
-                <h2 className="mb-5 break-words font-sans text-[22px] font-bold leading-[1.25] md:mb-4 md:font-display md:text-headline-md md:font-normal">
-                  {s.heading}
-                </h2>
-                {s.paragraphs.map((p, i) => (
-                  <p
-                    key={i}
-                    className="mt-5 text-[17px] leading-[1.75] text-secondary first:mt-0 md:text-body-md md:leading-relaxed"
-                  >
-                    {p}
-                  </p>
+            {post.body ? (
+              <BlogMarkdown content={post.body} />
+            ) : (
+              <>
+                <p className="text-[17px] leading-[1.75] md:text-body-md md:leading-relaxed">{post.intro}</p>
+                {(post.sections ?? []).map((s) => (
+                  <section key={s.heading} className="border-t border-deep-ink/15 pt-8 md:border-0 md:pt-0">
+                    <h2 className="mb-5 break-words font-sans text-[22px] font-bold leading-[1.25] md:mb-4 md:font-display md:text-headline-md md:font-normal">
+                      {s.heading}
+                    </h2>
+                    {s.paragraphs.map((p, i) => (
+                      <p
+                        key={i}
+                        className="mt-5 text-[17px] leading-[1.75] text-secondary first:mt-0 md:text-body-md md:leading-relaxed"
+                      >
+                        {p}
+                      </p>
+                    ))}
+                  </section>
                 ))}
-              </section>
-            ))}
-            <section className="border-2 border-deep-ink p-6 md:p-8">
-              <span className="text-label-caps text-secondary block mb-3">{ui.takeaway}</span>
-              <p className="text-[17px] font-medium leading-[1.7] md:text-body-lg md:font-normal md:leading-relaxed">
-                {post.takeaway}
-              </p>
-            </section>
+                {post.takeaway && (
+                  <section className="border-2 border-deep-ink p-6 md:p-8">
+                    <span className="text-label-caps text-secondary block mb-3">{ui.takeaway}</span>
+                    <p className="text-[17px] font-medium leading-[1.7] md:text-body-lg md:font-normal md:leading-relaxed">
+                      {post.takeaway}
+                    </p>
+                  </section>
+                )}
+              </>
+            )}
           </article>
 
           <aside className="col-span-12 space-y-10 border-t border-deep-ink/20 pt-12 md:col-span-4 md:space-y-12 md:border-l md:border-t-0 md:pl-8">

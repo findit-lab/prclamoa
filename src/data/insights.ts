@@ -1,3 +1,5 @@
+import { GENERATED_MARKDOWN_POSTS } from "./blog/generated";
+
 export type Insight = {
   slug: string;
   title: string;
@@ -6,9 +8,13 @@ export type Insight = {
   /** Slug under /services/<slug> this insight is tied to, if any. */
   serviceSlug?: string;
   serviceLabel?: string;
+  /** Complete Markdown body; legacy summary-only insights intentionally omit this. */
+  body?: string;
+  published?: string;
+  updated?: string;
 };
 
-export const insights: Insight[] = [
+export const legacyInsights: Insight[] = [
   {
     slug: "celebrity-seeding-process",
     title: "패션 브랜드 셀럽 협찬은 어떻게 진행되나요?",
@@ -89,6 +95,8 @@ export const insights: Insight[] = [
     serviceLabel: "글로벌 확장",
   },
 ];
+
+export const insights: Insight[] = [...GENERATED_MARKDOWN_POSTS.ko, ...legacyInsights];
 
 export function getInsightsForService(serviceSlug: string | undefined): Insight[] {
   if (!serviceSlug) return [];

@@ -4,11 +4,22 @@ import { LOCALES, LOCALE_REGISTRY, DEFAULT_LOCALE } from "@/i18n/config";
 import { BLOG_LOCALES, getPosts } from "@/data/blog";
 import { SERVICE_LOCALES, SERVICE_SLUGS } from "@/data/services";
 import { ARCHIVE_LOCALES, ARCHIVE_SLUGS, archivePath } from "@/data/archive";
+import { getInsightBySlug, insights } from "@/data/insights";
 
 const SERVICE_CLUSTER_LOCALES = ["ko", ...SERVICE_LOCALES] as const;
 const ARCHIVE_CLUSTER_LOCALES = ["ko", ...ARCHIVE_LOCALES] as const;
 
 const BASE_URL = "https://clamoa.com";
+
+function blogCluster(slug: string) {
+  return [
+    ...BLOG_LOCALES.filter((locale) => getPosts(locale).some((post) => post.slug === slug)).map((locale) => ({
+      hreflang: LOCALE_REGISTRY[locale].bcp47,
+      path: `/${locale}/journal/${slug}`,
+    })),
+    ...(getInsightBySlug(slug)?.body ? [{ hreflang: "ko", path: `/insights/${slug}` }] : []),
+  ];
+}
 
 interface SitemapEntry {
   path: string;
@@ -93,15 +104,20 @@ const ENTRIES: SitemapEntry[] = [
       path: `/${x}/journal`,
     })),
   })),
+  ...insights.filter((post) => post.body).map((post) => ({
+    path: `/insights/${post.slug}`,
+    lastmod: post.updated,
+    changefreq: "monthly" as const,
+    priority: "0.7",
+    cluster: blogCluster(post.slug),
+  })),
   ...BLOG_LOCALES.flatMap((l) =>
     getPosts(l).map((post) => ({
       path: `/${l}/journal/${post.slug}`,
       lastmod: post.updated,
       changefreq: "monthly" as const,
       priority: "0.7",
-      cluster: BLOG_LOCALES.filter((x) => getPosts(x).some((p) => p.slug === post.slug)).map(
-        (x) => ({ hreflang: LOCALE_REGISTRY[x].bcp47, path: `/${x}/journal/${post.slug}` }),
-      ),
+      cluster: blogCluster(post.slug),
     })),
   ),
 ];
