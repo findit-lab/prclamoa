@@ -1,5 +1,4 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { SubPageNav } from "@/components/SubPageNav";
 import { useEffect } from "react";
 import { getInsightBySlug, insights } from "@/data/insights";
 import { SITE_URL, breadcrumbSchema } from "@/lib/schema";
@@ -93,7 +92,7 @@ export const Route = createFileRoute("/insights/$slug")({
   },
   component: InsightDetail,
   notFoundComponent: () => (
-    <div className="min-h-screen bg-surface flex items-center justify-center text-deep-ink">
+    <div className="min-h-screen bg-deep-ink flex items-center justify-center text-surface">
       <div className="text-center">
         <h1 className="text-headline-lg mb-6">INSIGHT NOT FOUND</h1>
         <Link to="/insights" className="text-label-caps underline">
@@ -105,10 +104,10 @@ export const Route = createFileRoute("/insights/$slug")({
   errorComponent: ({ error, reset }) => {
     console.error(error);
     return (
-      <div className="min-h-screen bg-surface flex items-center justify-center text-deep-ink p-6">
+      <div className="min-h-screen bg-deep-ink flex items-center justify-center text-surface p-6">
         <div className="text-center">
           <h1 className="text-headline-lg mb-4">ERROR</h1>
-          <p className="text-body-md text-secondary mb-6">
+          <p className="text-body-md text-surface/60 mb-6">
             Something went wrong. Please try again.
           </p>
           <button onClick={reset} className="text-label-caps underline">
@@ -137,8 +136,8 @@ function InsightDetail() {
   );
 
   return (
-    <div className="min-h-screen bg-surface text-deep-ink">
-      <header className="fixed top-0 w-full z-50 bg-surface/95 border-b border-deep-ink flex justify-between items-center px-5 md:px-16 py-5 md:py-6">
+    <div className="min-h-screen bg-deep-ink text-surface">
+      <header className="fixed top-0 w-full z-50 bg-deep-ink/95 border-b border-surface/25 flex justify-between items-center px-5 md:px-16 py-5 md:py-6">
         <Link to="/" className="block" aria-label="CLAMOA">
           <span className="text-label-caps tracking-[0.25em]">CLAMOA</span>
         </Link>
@@ -154,7 +153,7 @@ function InsightDetail() {
             <Link
               key={l}
               to={h}
-              className={`text-label-caps hover:text-neon-signal transition-colors duration-200 ${h === "/insights" ? "text-deep-ink" : "text-secondary"}`}
+              className={`text-label-caps hover:text-neon-signal transition-colors duration-200 ${h === "/insights" ? "text-surface" : "text-surface/60"}`}
             >
               {l}
             </Link>
@@ -162,20 +161,18 @@ function InsightDetail() {
         </nav>
       </header>
 
-      <SubPageNav variant="light" />
-
       <main className="pt-24 md:pt-32">
         {/* Article header */}
         <section className="px-5 md:px-16 pt-24 md:pt-40 pb-16 md:pb-20 reveal">
           <div className="mb-8 flex items-center gap-4">
-            <Link to="/insights" className="text-label-caps text-secondary hover:text-deep-ink">
+            <Link to="/insights" className="text-label-caps text-surface/60 hover:text-surface">
               ← INSIGHTS
             </Link>
-            <span className="text-label-caps text-secondary">/ {post.category}</span>
+            <span className="text-label-caps text-surface/60">/ {post.category}</span>
           </div>
           <div className="grid grid-cols-12 gap-6">
             <div className="col-span-12 md:col-span-10">
-              <h1 className="text-display-lg md:text-display-xl mb-10 leading-tight">
+              <h1 className="text-display-xl mb-10">
                 {post.title}
               </h1>
               <p className="text-body-lg border-l-4 border-neon-signal pl-6 max-w-3xl">
@@ -188,7 +185,7 @@ function InsightDetail() {
         {/* Article body */}
         <article className="px-5 md:px-16 pb-20 md:pb-32 reveal">
           <div className="grid grid-cols-12 gap-6">
-            <div className="col-span-12 md:col-span-8 md:col-start-1 space-y-8 border-t-2 border-deep-ink pt-12">
+            <div className="col-span-12 md:col-span-8 md:col-start-1 space-y-8 border-t-2 border-surface pt-12">
               {post.body ? (
                 <BlogMarkdown content={post.body} />
               ) : (
@@ -200,13 +197,13 @@ function InsightDetail() {
             </div>
 
             {/* Sidebar — related service + insights */}
-            <aside className="col-span-12 md:col-span-4 md:border-l md:border-deep-ink/20 md:pl-8 pt-12 space-y-12">
+            <aside className="col-span-12 md:col-span-4 md:border-l md:border-surface/20 md:pl-8 pt-12 space-y-12">
               {post.serviceSlug && post.serviceLabel && (
                 <div>
-                  <span className="text-label-caps text-secondary block mb-4">RELATED SERVICE</span>
+                  <span className="text-label-caps text-surface/60 block mb-4">RELATED SERVICE</span>
                   <a
                     href={`/services/${post.serviceSlug}`}
-                    className="block border-2 border-deep-ink p-6 hover:bg-deep-ink hover:text-neon-signal transition-colors group"
+                    className="block border-2 border-surface p-6 hover:border-neon-signal hover:bg-neon-signal hover:text-deep-ink transition-colors group"
                   >
                     <span className="text-headline-sm block mb-2">{post.serviceLabel}</span>
                     <span className="inline-flex items-center gap-2 text-label-caps">
@@ -220,7 +217,7 @@ function InsightDetail() {
               )}
               {related.length > 0 && (
                 <div>
-                  <span className="text-label-caps text-secondary block mb-4">
+                  <span className="text-label-caps text-surface/60 block mb-4">
                     RELATED INSIGHTS
                   </span>
                   <ul className="space-y-4">
@@ -229,7 +226,7 @@ function InsightDetail() {
                         <Link
                           to="/insights/$slug"
                           params={{ slug: r.slug }}
-                          className="block border-l-2 border-deep-ink pl-4 py-2 hover:border-neon-signal transition-colors"
+                          className="block border-l-2 border-surface pl-4 py-2 hover:border-neon-signal transition-colors"
                         >
                           <span className="text-body-md">{r.title}</span>
                         </Link>
@@ -243,10 +240,10 @@ function InsightDetail() {
         </article>
 
         {/* CTA */}
-        <section className="bg-deep-ink text-surface py-20 md:py-32 px-5 md:px-16 reveal">
+        <section className="bg-neon-signal text-deep-ink py-20 md:py-32 px-5 md:px-16 reveal">
           <div className="grid grid-cols-12 gap-6 items-end">
             <div className="col-span-12 md:col-span-8">
-              <span className="text-neon-signal text-label-caps block mb-6">LET&apos;S TALK</span>
+              <span className="text-deep-ink/70 text-label-caps block mb-6">LET&apos;S TALK</span>
               <h2 className="text-headline-lg uppercase">
                 브랜드 상황에 맞춰
                 <br />
@@ -256,7 +253,7 @@ function InsightDetail() {
             <div className="col-span-12 md:col-span-4 md:text-right">
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 bg-neon-signal text-deep-ink px-6 py-4 text-label-caps border-2 border-neon-signal hover:bg-transparent hover:text-neon-signal transition-all duration-300"
+                className="inline-flex items-center gap-2 border-2 border-deep-ink bg-deep-ink px-6 py-4 text-label-caps text-neon-signal hover:border-surface hover:bg-surface hover:text-deep-ink transition-all duration-300"
               >
                 상담 문의하기
                 <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
@@ -266,30 +263,30 @@ function InsightDetail() {
         </section>
       </main>
 
-      <footer className="border-t-2 border-deep-ink px-5 md:px-16 py-16 md:py-20">
+      <footer className="border-t-2 border-surface px-5 md:px-16 py-16 md:py-20">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
           <div>
-            <span className="text-label-caps text-secondary block mb-4">CLAMOA</span>
-            <p className="text-body-md text-secondary max-w-sm">
+            <span className="text-label-caps text-surface/60 block mb-4">CLAMOA</span>
+            <p className="text-body-md text-surface/60 max-w-sm">
               서울 압구정 기반 패션 PR 에이전시
             </p>
           </div>
         </div>
-        <div className="mt-12 pt-8 border-t border-deep-ink/20 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <p className="text-body-md text-secondary">© 2026 CLAMOA AGENCY. ALL RIGHTS RESERVED.</p>
+        <div className="mt-12 pt-8 border-t border-surface/20 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <p className="text-body-md text-surface/60">© 2026 CLAMOA AGENCY. ALL RIGHTS RESERVED.</p>
           <div className="flex gap-6">
-            <Link to="/insights" className="text-label-caps text-secondary hover:text-deep-ink transition-colors">
+            <Link to="/insights" className="text-label-caps text-surface/60 hover:text-neon-signal transition-colors">
               BLOG
             </Link>
             <Link
               to="/privacy"
-              className="text-label-caps text-secondary hover:text-deep-ink transition-colors"
+              className="text-label-caps text-surface/60 hover:text-neon-signal transition-colors"
             >
               PRIVACY
             </Link>
             <Link
               to="/terms"
-              className="text-label-caps text-secondary hover:text-deep-ink transition-colors"
+              className="text-label-caps text-surface/60 hover:text-neon-signal transition-colors"
             >
               TERMS
             </Link>

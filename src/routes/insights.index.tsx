@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { SubPageNav } from "@/components/SubPageNav";
 import { useEffect } from "react";
 import { insights } from "@/data/insights";
 import { trackSiteEvent, usePageView } from "@/lib/event-tracking";
@@ -49,8 +48,8 @@ function InsightsPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-surface text-deep-ink">
-      <header className="fixed top-0 w-full z-50 bg-surface/95 border-b border-deep-ink flex justify-between items-center px-5 md:px-16 py-5 md:py-6">
+    <div className="min-h-screen bg-deep-ink text-surface">
+      <header className="fixed top-0 w-full z-50 bg-deep-ink/95 border-b border-surface/25 flex justify-between items-center px-5 md:px-16 py-5 md:py-6">
         <Link to="/" className="block" aria-label="CLAMOA">
           <span className="text-label-caps tracking-[0.25em]">CLAMOA</span>
         </Link>
@@ -66,7 +65,7 @@ function InsightsPage() {
             <Link
               key={l}
               to={h}
-              className="text-label-caps text-secondary hover:text-neon-signal transition-colors duration-200"
+              className="text-label-caps text-surface/60 hover:text-neon-signal transition-colors duration-200"
             >
               {l}
             </Link>
@@ -74,17 +73,15 @@ function InsightsPage() {
         </nav>
       </header>
 
-      <SubPageNav variant="light" />
-
       <main className="pt-24 md:pt-32">
         <section className="px-5 md:px-16 pt-24 md:pt-40 pb-16 md:pb-24 reveal">
-          <span className="text-label-caps text-secondary block mb-8">INSIGHTS</span>
+          <span className="text-label-caps text-surface/60 block mb-8">INSIGHTS</span>
           <div className="grid grid-cols-12 gap-6">
             <div className="col-span-12 md:col-span-10">
               <h1 className="text-display-xl uppercase mb-12">
                 FASHION PR
                 <br />
-                NOTES
+                <span className="text-neon-signal">NOTES</span>
               </h1>
             </div>
             <div className="col-span-12 md:col-span-8">
@@ -97,20 +94,20 @@ function InsightsPage() {
         </section>
 
         <section className="px-5 md:px-16 mb-20 md:mb-32 reveal">
-          <ul className="border-t-2 border-deep-ink">
+          <ul className="border-t-2 border-surface">
             {insights.map((post, i) => (
-              <li key={post.slug} className="border-b border-deep-ink/15 group">
+              <li key={post.slug} className="border-b border-surface/15 group">
                 <Link
                   to="/insights/$slug"
                   params={{ slug: post.slug }}
                   onClick={() => trackSiteEvent("journal_click", { locale: "ko", label: post.slug })}
-                  className="grid grid-cols-12 gap-6 py-10 md:py-14 hover:bg-deep-ink/[0.02] transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-neon-signal"
+                  className="grid grid-cols-12 gap-6 py-10 md:py-14 hover:bg-surface/[0.04] transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-neon-signal"
                 >
                   <div className="col-span-12 md:col-span-2">
-                    <span className="text-label-caps text-secondary block">
+                    <span className="text-label-caps text-surface/60 block">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <span className="text-label-caps text-secondary block mt-2">
+                    <span className="text-label-caps text-surface/60 block mt-2">
                       {post.category}
                     </span>
                   </div>
@@ -121,7 +118,7 @@ function InsightsPage() {
                         alt={post.title}
                         width={1600}
                         height={900}
-                        className="aspect-video w-full border border-deep-ink/15 object-cover"
+                        className="aspect-video w-full border border-surface/15 object-cover"
                       />
                     </div>
                   )}
@@ -129,7 +126,7 @@ function InsightsPage() {
                     <h2 className="text-headline-md mb-3 group-hover:text-neon-signal transition-colors">
                       {post.title}
                     </h2>
-                    <p className="text-body-md text-secondary max-w-2xl">{post.excerpt}</p>
+                    <p className="text-body-md text-surface/60 max-w-2xl">{post.excerpt}</p>
                   </div>
                   <div className="col-span-12 md:col-span-2 md:text-right flex md:block items-center">
                     <span className="inline-flex items-center gap-2 text-label-caps">
@@ -146,32 +143,32 @@ function InsightsPage() {
         </section>
       </main>
 
-      <footer className="border-t-2 border-deep-ink px-5 md:px-16 py-16 md:py-20">
+      <footer className="border-t-2 border-surface px-5 md:px-16 py-16 md:py-20">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
           <div>
-            <span className="text-label-caps text-secondary block mb-4">CLAMOA</span>
-            <p className="text-body-md text-secondary max-w-sm">
+            <span className="text-label-caps text-surface/60 block mb-4">CLAMOA</span>
+            <p className="text-body-md text-surface/60 max-w-sm">
               서울 압구정 기반 패션 PR 에이전시
               <br />
               셀럽 협찬 · 스타일리스트 릴레이션 · PPL · 인플루언서 · 바이럴 · 글로벌 확장
             </p>
           </div>
         </div>
-        <div className="mt-12 pt-8 border-t border-deep-ink/20 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <p className="text-body-md text-secondary">© 2026 CLAMOA AGENCY. ALL RIGHTS RESERVED.</p>
+        <div className="mt-12 pt-8 border-t border-surface/20 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <p className="text-body-md text-surface/60">© 2026 CLAMOA AGENCY. ALL RIGHTS RESERVED.</p>
           <div className="flex gap-6">
-            <Link to="/insights" className="text-label-caps text-secondary hover:text-deep-ink transition-colors">
+            <Link to="/insights" className="text-label-caps text-surface/60 hover:text-neon-signal transition-colors">
               BLOG
             </Link>
             <Link
               to="/privacy"
-              className="text-label-caps text-secondary hover:text-deep-ink transition-colors"
+              className="text-label-caps text-surface/60 hover:text-neon-signal transition-colors"
             >
               PRIVACY
             </Link>
             <Link
               to="/terms"
-              className="text-label-caps text-secondary hover:text-deep-ink transition-colors"
+              className="text-label-caps text-surface/60 hover:text-neon-signal transition-colors"
             >
               TERMS
             </Link>
