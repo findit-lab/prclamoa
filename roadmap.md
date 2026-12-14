@@ -7,3 +7,4 @@
 - [ ] Add a validated Markdown publishing pipeline for Claude Code across Korean Insights and five localized Journals.
 - [ ] Add Claude Code authoring rules, templates, scaffolding, and verification commands.
 - [ ] Connect published Markdown articles to article UI, SEO metadata, structured data, hreflang, and sitemap; verify tests and preview without publishing.
+- [ ] Add Blog entry points only to bottom footer menus, not the top navigation.
