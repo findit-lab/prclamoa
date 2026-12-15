@@ -372,17 +372,17 @@ export function HomePage({ locale = "ko" }: { locale?: Locale }) {
                     t("CLAMOA는 서울 압구정 기반의 패션 PR 에이전시로, 셀럽 협찬, 스타일리스트 릴레이션, PPL, 인플루언서 캠페인, 바이럴 콘텐츠, 글로벌 유통 확장을 통합적으로 설계합니다.")
                   }
                 </p>
-                <div className="pl-6 flex flex-wrap gap-3 pt-2">
+                <div className="pl-6 grid w-fit max-w-full grid-cols-1 gap-3 pt-2 sm:grid-cols-2">
                   <a
                     href="#portfolio"
-                    className="inline-flex items-center gap-2 bg-neon-signal text-deep-ink px-5 py-3 text-label-caps border-2 border-neon-signal hover:bg-surface hover:border-surface transition-all duration-300"
+                    className="inline-flex items-center justify-center gap-2 bg-neon-signal text-deep-ink px-5 py-3 text-label-caps border-2 border-neon-signal hover:bg-surface hover:border-surface transition-all duration-300"
                   >
                     {t("포트폴리오 보기")}
                     <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
                   </a>
                   <a
                     href="#contact"
-                    className="inline-flex items-center gap-2 bg-transparent text-surface px-5 py-3 text-label-caps border-2 border-surface hover:bg-surface hover:text-deep-ink transition-all duration-300"
+                    className="inline-flex items-center justify-center gap-2 bg-transparent text-surface px-5 py-3 text-label-caps border-2 border-surface hover:bg-surface hover:text-deep-ink transition-all duration-300"
                   >
                     {t("상담 문의하기")}
                     <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
