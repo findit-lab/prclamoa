@@ -1,4 +1,7 @@
 # Current tasks
+- [x] Add factual CLAMO.AI discovery summaries and fashion AI metadata/copy.
+- [x] Add shared visible AX FAQs and matching server-rendered FAQPage data.
+- [x] Verify SSR, FAQ interaction, desktop/mobile layout, existing tests and platform build checks without publishing or form submission.
 - [x] Apply CLAMOA's dark editorial styling with neon accents to blog index and article pages.
 - [x] Keep only the newly published 01 blog article and remove all other public posts.
 - [x] Show the retained article's first cover image as a thumbnail on blog index pages.

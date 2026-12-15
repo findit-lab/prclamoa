@@ -9,6 +9,7 @@ CLAMOA(클라모아)는 패션·라이프스타일 브랜드의 문화적 가시
 - [Home](https://clamoa.com/): 브랜드, 서비스 라인업, 대표 캠페인 개요.
 - [About](https://clamoa.com/about): CLAMOA 소개, 서비스, 네트워크, 쇼룸 위치.
 - [Services](https://clamoa.com/services): 8개 PR 서비스 라인업 인덱스.
+- [CLAMO.AI](https://clamoa.com/clamo-ai): 패션 AI 마케팅·AX 컨설팅. AI 룩북·비주얼 제작 방향, 패션 트렌드 분석 체계, 콘텐츠 운영 자동화와 팀의 AI 도입을 안내합니다.
 - [Celebrity Seeding](https://clamoa.com/services/celebrity-seeding): K-pop·배우 셀럽 협찬 운영.
 - [Stylist Relations](https://clamoa.com/services/stylist-relations): 스타일리스트 네트워크 기반 협찬.
 - [PPL & Content Placement](https://clamoa.com/services/ppl-content-placement): 드라마·예능 PPL 운영.

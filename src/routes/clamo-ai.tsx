@@ -1,11 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ClamoAiPage } from "@/components/ClamoAiPage";
-import { breadcrumbSchema, serviceSchema } from "@/lib/schema";
+import { breadcrumbSchema, faqJsonLdScripts, serviceSchema } from "@/lib/schema";
+import { CLAMO_AI_TITLE, CLAMO_AI_DESCRIPTION, clamoAiFaqs } from "@/data/clamo-ai";
 
 const PAGE_URL = "https://clamoa.com/clamo-ai";
-const TITLE = "CLAMO.AI — 패션 마케팅 AX 컨설팅";
-const DESCRIPTION =
-  "CLAMO.AI는 패션 브랜드의 크리에이티브, 트렌드 분석, 콘텐츠 운영을 AI 중심으로 전환하는 패션 마케팅 전문 AX 컨설팅 서비스입니다.";
+const TITLE = CLAMO_AI_TITLE;
+const DESCRIPTION = CLAMO_AI_DESCRIPTION;
 
 export const Route = createFileRoute("/clamo-ai")({
   head: () => ({
@@ -20,6 +20,7 @@ export const Route = createFileRoute("/clamo-ai")({
     ],
     links: [{ rel: "canonical", href: PAGE_URL }],
     scripts: [
+      ...faqJsonLdScripts(clamoAiFaqs),
       {
         type: "application/ld+json",
         children: JSON.stringify(

@@ -17,6 +17,13 @@ CLAMOA의 공개 소개, 서비스, 네트워크, 쇼룸 위치: https://clamoa.
 - 브랜드 앰배서더: https://clamoa.com/services/brand-ambassador
 - 글로벌 확장 PR: https://clamoa.com/services/global-expansion
 
+## CLAMO.AI — 패션 AI 마케팅·AX 컨설팅
+
+CLAMO.AI는 패션 브랜드의 AI 룩북·비주얼 제작 방향, 패션 트렌드와 시장 데이터 분석 체계, 콘텐츠 제작·검수 흐름, 팀의 AI 도구 활용과 운영 원칙을 설계하는 AX 컨설팅 서비스입니다. 현황 진단, 파일럿 설계, 운영 연결, 지속 개선의 네 단계로 진행합니다.
+
+- [CLAMO.AI 소개와 FAQ](https://clamoa.com/clamo-ai): 솔루션, 진행 방식과 패션 브랜드의 AI 도입 안내.
+- [AX 상담 문의](https://clamoa.com/contact): 브랜드의 현재 과제와 도입을 고려하는 영역을 남기는 문의 페이지.
+
 ## 사례와 진행 방식
 
 - 서비스 허브: https://clamoa.com/services

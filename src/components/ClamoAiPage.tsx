@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import clamoAiLogo from "@/assets/clamo-ai-logo-transparent.png.asset.json";
+import { clamoAiFaqs } from "@/data/clamo-ai";
 
 const challenges = [
   {
@@ -25,7 +26,7 @@ const solutions = [
     code: "GENERATIVE STUDIO",
     icon: "deployed_code",
     title: "AI Creative &\nVirtual Lookbook",
-    description: "브랜드 무드와 제품 특성을 반영한 AI 비주얼 제작 방향과 가상 룩북 워크플로우를 설계합니다.",
+    description: "패션 브랜드의 무드와 제품 특성을 반영한 AI 룩북·비주얼 제작 방향과 가상 룩북 워크플로우를 설계합니다.",
     tags: ["ART DIRECTION", "VIRTUAL VISUAL", "LOCALIZATION"],
   },
   {
@@ -33,7 +34,7 @@ const solutions = [
     code: "SIGNAL INTELLIGENCE",
     icon: "monitoring",
     title: "Fashion Trend &\nMarket Intelligence",
-    description: "시장과 채널의 변화를 관찰할 데이터 기준을 정리하고, 기획과 마케팅 판단에 활용할 체계를 만듭니다.",
+    description: "패션 트렌드와 시장·채널의 변화를 관찰할 데이터 기준을 정리하고, 브랜드 기획과 AI 마케팅 판단에 활용할 분석 체계를 만듭니다.",
     tags: ["TREND SIGNAL", "MARKET DATA", "INSIGHT"],
   },
   {
@@ -41,7 +42,7 @@ const solutions = [
     code: "CONTENT PIPELINE",
     icon: "account_tree",
     title: "Omnichannel Content\nAutomation",
-    description: "상세 콘텐츠, 캠페인 소재, 다국어 운영이 이어지도록 채널별 콘텐츠 제작과 검수 과정을 연결합니다.",
+    description: "패션 이커머스 상세페이지 콘텐츠, 캠페인 소재, 다국어 운영이 이어지도록 AI 콘텐츠 운영 자동화를 위한 제작·검수 과정을 연결합니다.",
     tags: ["WORKFLOW", "MULTI-CHANNEL", "LOCALIZATION"],
   },
   {
@@ -49,7 +50,7 @@ const solutions = [
     code: "ORGANIZATION ENABLEMENT",
     icon: "model_training",
     title: "Enterprise AX\nEnablement",
-    description: "브랜드의 업무 환경에 맞는 AI 도구와 운영 원칙을 정리하고, 팀이 직접 활용할 수 있도록 지원합니다.",
+    description: "패션 브랜드의 AI 도입을 위해 업무 환경에 맞는 도구와 운영 원칙을 정리하고, 마케팅 팀이 직접 활용할 수 있도록 지원합니다.",
     tags: ["AI TOOLKIT", "GUIDELINE", "TRAINING"],
   },
 ];
@@ -112,7 +113,7 @@ export function ClamoAiPage() {
                 REENGINEER<br />THE WAY FASHION<br /><span className="text-tech-muted">MARKETING WORKS.</span>
               </h2>
               <p className="mt-8 max-w-2xl text-body-lg text-tech-muted break-keep md:mt-10">
-                CLAMO.AI는 패션 브랜드의 크리에이티브, 데이터 분석, 콘텐츠 운영을 AI 중심으로 전환하는 AX 컨설팅 서비스입니다. 브랜드의 일하는 방식을 이해하고 실제 실행에 맞는 시스템을 설계합니다.
+                CLAMO.AI는 패션 AI 마케팅과 브랜드의 AI 도입을 위한 AX 컨설팅 서비스입니다. AI 룩북·비주얼 제작, 패션 트렌드 분석, 콘텐츠 운영 자동화를 연결하며, 브랜드의 일하는 방식을 이해하고 실제 실행에 맞는 시스템을 설계합니다.
               </p>
               <div className="mt-10 flex flex-col gap-3 sm:flex-row">
                 <Link
@@ -226,6 +227,23 @@ export function ClamoAiPage() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section id="faq" className="scroll-mt-24 px-5 pb-20 md:px-16 md:pb-32" aria-labelledby="ax-faq-heading">
+        <div className="mx-auto max-w-[1600px]">
+          <div className="border-t border-tech-line pt-6">
+            <span className="text-label-caps text-neon-signal">04 / AX QUESTIONS</span>
+            <h2 id="ax-faq-heading" className="mt-6 font-display text-[clamp(38px,5.8vw,88px)] leading-[0.94] tracking-[-0.04em] break-keep">패션 AI 마케팅·AX 컨설팅 FAQ</h2>
+          </div>
+          <div className="mt-12 border-t border-tech-line">
+            {clamoAiFaqs.map(({ q, a }) => (
+              <details key={q} className="group border-b border-tech-line">
+                <summary className="cursor-pointer py-6 pr-4 text-body-lg break-keep transition-colors hover:text-neon-signal focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neon-signal">{q}</summary>
+                <p className="max-w-4xl pb-7 text-body-md text-tech-muted break-keep">{a}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
 
