@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import clamoAiLogo from "@/assets/clamo-ai-logo.png.asset.json";
+import clamoAiLogo from "@/assets/clamo-ai-logo-transparent.png.asset.json";
 
 const challenges = [
   {
