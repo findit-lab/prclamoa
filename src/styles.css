@@ -12,6 +12,11 @@
   --color-neon-signal: #d9ff00;
   --color-secondary: #4a4949;
   --color-inverse-on-surface: #f2f1e5;
+  --color-tech-panel: color-mix(in srgb, var(--color-deep-ink) 94%, var(--color-surface));
+  --color-tech-line: color-mix(in srgb, var(--color-surface) 16%, transparent);
+  --color-tech-muted: color-mix(in srgb, var(--color-surface) 64%, transparent);
+
+  --shadow-neon-system: 0 0 48px color-mix(in srgb, var(--color-neon-signal) 12%, transparent);
 
   --font-serif: "Inter Tight", "Black Han Sans", "Noto Sans KR", sans-serif;
   --font-sans: "Inter", "Noto Sans KR", sans-serif;
@@ -122,6 +127,28 @@
     letter-spacing: 0.15em;
     font-weight: 700;
     text-transform: uppercase;
+  }
+}
+
+@utility tech-grid {
+  background-image:
+    linear-gradient(to right, var(--color-tech-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-tech-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@keyframes system-scan {
+  from { transform: translateY(0); }
+  to { transform: translateY(70vh); }
+}
+
+@utility animate-system-scan {
+  animation: system-scan 9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-system-scan {
+    animation: none;
   }
 }
 

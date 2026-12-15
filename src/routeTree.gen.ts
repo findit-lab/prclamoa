@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as BrandAmbassadorRouteImport } from './routes/brand-ambassador'
 import { Route as CaseStudiesRouteImport } from './routes/case-studies'
+import { Route as ClamoAiRouteImport } from './routes/clamo-ai'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EventRouteImport } from './routes/event'
 import { Route as FaqRouteImport } from './routes/faq'
@@ -94,6 +95,11 @@ const BrandAmbassadorRoute = BrandAmbassadorRouteImport.update({
 const CaseStudiesRoute = CaseStudiesRouteImport.update({
   id: '/case-studies',
   path: '/case-studies',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClamoAiRoute = ClamoAiRouteImport.update({
+  id: '/clamo-ai',
+  path: '/clamo-ai',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -418,6 +424,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/brand-ambassador': typeof BrandAmbassadorRoute
   '/case-studies': typeof CaseStudiesRoute
+  '/clamo-ai': typeof ClamoAiRoute
   '/contact': typeof ContactRoute
   '/event': typeof EventRoute
   '/faq': typeof FaqRoute
@@ -486,6 +493,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/brand-ambassador': typeof BrandAmbassadorRoute
   '/case-studies': typeof CaseStudiesRoute
+  '/clamo-ai': typeof ClamoAiRoute
   '/contact': typeof ContactRoute
   '/event': typeof EventRoute
   '/faq': typeof FaqRoute
@@ -554,6 +562,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/brand-ambassador': typeof BrandAmbassadorRoute
   '/case-studies': typeof CaseStudiesRoute
+  '/clamo-ai': typeof ClamoAiRoute
   '/contact': typeof ContactRoute
   '/event': typeof EventRoute
   '/faq': typeof FaqRoute
@@ -624,6 +633,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/brand-ambassador'
     | '/case-studies'
+    | '/clamo-ai'
     | '/contact'
     | '/event'
     | '/faq'
@@ -692,6 +702,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/brand-ambassador'
     | '/case-studies'
+    | '/clamo-ai'
     | '/contact'
     | '/event'
     | '/faq'
@@ -759,6 +770,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/brand-ambassador'
     | '/case-studies'
+    | '/clamo-ai'
     | '/contact'
     | '/event'
     | '/faq'
@@ -828,6 +840,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   BrandAmbassadorRoute: typeof BrandAmbassadorRoute
   CaseStudiesRoute: typeof CaseStudiesRoute
+  ClamoAiRoute: typeof ClamoAiRoute
   ContactRoute: typeof ContactRoute
   EventRoute: typeof EventRoute
   FaqRoute: typeof FaqRoute
@@ -911,6 +924,13 @@ declare module '@tanstack/react-router' {
       path: '/case-studies'
       fullPath: '/case-studies'
       preLoaderRoute: typeof CaseStudiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clamo-ai': {
+      id: '/clamo-ai'
+      path: '/clamo-ai'
+      fullPath: '/clamo-ai'
+      preLoaderRoute: typeof ClamoAiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -1383,6 +1403,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   BrandAmbassadorRoute: BrandAmbassadorRoute,
   CaseStudiesRoute: CaseStudiesRoute,
+  ClamoAiRoute: ClamoAiRoute,
   ContactRoute: ContactRoute,
   EventRoute: EventRoute,
   FaqRoute: FaqRoute,

@@ -890,6 +890,29 @@ export function HomePage({ locale = "ko" }: { locale?: Locale }) {
           })()}
         </section>
 
+        {/* CLAMO.AI */}
+        <section className="tech-grid relative mb-20 overflow-hidden border-y border-tech-line bg-deep-ink px-5 py-14 text-surface md:mb-40 md:px-16 md:py-20">
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-px animate-system-scan bg-neon-signal/40" />
+          <div className="relative grid grid-cols-12 items-end gap-8">
+            <div className="col-span-12 lg:col-span-8">
+              <span className="text-label-caps text-neon-signal">CLAMOA / AI TRANSFORMATION UNIT</span>
+              <h2 className="mt-5 font-display text-[clamp(56px,10vw,152px)] leading-[0.82] tracking-[-0.06em]">
+                DISCOVER<br />CLAMO<span className="text-neon-signal">.</span>AI
+              </h2>
+              <p className="mt-6 max-w-xl text-body-lg text-tech-muted">A dedicated AX consulting company for fashion marketing.</p>
+            </div>
+            <div className="col-span-12 lg:col-span-4">
+              <Link
+                to="/clamo-ai"
+                className="flex items-center justify-between gap-6 border border-neon-signal px-6 py-5 text-label-caps text-neon-signal transition-colors hover:bg-neon-signal hover:text-deep-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neon-signal"
+              >
+                EXPLORE CLAMO.AI
+                <span className="material-symbols-outlined">north_east</span>
+              </Link>
+            </div>
+          </div>
+        </section>
+
         {/* FAQ Preview */}
         <section id="faq" className="px-5 md:px-16 mb-20 md:mb-40 reveal">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 border-t-2 border-deep-ink pt-12">
@@ -977,6 +1000,9 @@ export function HomePage({ locale = "ko" }: { locale?: Locale }) {
             className="text-body-md hover:text-neon-signal transition-colors"
           >
             BLOG
+          </Link>
+          <Link to="/clamo-ai" className="text-body-md hover:text-neon-signal transition-colors">
+            CLAMO.AI
           </Link>
         </div>
         <div className="col-span-12 md:col-span-4 flex flex-col justify-end items-start md:items-end gap-3 mt-12 md:mt-0 reveal">

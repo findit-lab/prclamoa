@@ -11,3 +11,6 @@
 - [x] Add Claude Code authoring rules, templates, scaffolding, and verification commands.
 - [x] Connect published Markdown articles to article UI, SEO metadata, structured data, hreflang, and sitemap; verify tests and preview without publishing.
 - [x] Add Blog entry points only to bottom footer menus, not the top navigation.
+- [x] Build the CLAMO.AI one-page site with CLAMOA colors and a dedicated tech design system.
+- [x] Add CLAMO.AI home banner, footer link, SEO metadata, structured data, and sitemap entry.
+- [x] Verify desktop/mobile layouts, accessibility states, metadata, typecheck, and build without publishing.

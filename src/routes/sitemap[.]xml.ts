@@ -38,6 +38,7 @@ const ENTRIES: SitemapEntry[] = [
     priority: "0.9",
   })),
   { path: "/about", changefreq: "monthly", priority: "0.8" },
+  { path: "/clamo-ai", changefreq: "monthly", priority: "0.8" },
   {
     path: "/services",
     changefreq: "monthly",
