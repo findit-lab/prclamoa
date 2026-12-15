@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import clamoAiLogo from "@/assets/clamo-ai-logo.png.asset.json";
 
 const challenges = [
   {
@@ -65,10 +66,14 @@ export function ClamoAiPage() {
     <main className="min-h-screen overflow-hidden bg-deep-ink text-surface">
       <header className="sticky top-0 z-50 border-b border-tech-line bg-deep-ink/95 backdrop-blur-md">
         <div className="flex h-[66px] items-center justify-between px-5 md:h-[82px] md:px-16">
-          <Link to="/" className="group flex items-center gap-3" aria-label="CLAMOA 홈으로 이동">
-            <span className="font-display text-xl tracking-[-0.04em]">CLAMOA</span>
-            <span className="h-4 w-px bg-tech-line" />
-            <span className="text-label-caps text-tech-muted group-hover:text-neon-signal">AX UNIT</span>
+          <Link to="/" className="flex items-center" aria-label="CLAMOA 홈으로 이동">
+            <img
+              src={clamoAiLogo.url}
+              alt="CLAMO.AI 로고"
+              width={1206}
+              height={174}
+              className="h-6 w-auto object-contain md:h-8"
+            />
           </Link>
           <div className="flex items-center gap-5 md:gap-8">
             <a href="#solutions" className="hidden text-label-caps text-tech-muted hover:text-neon-signal md:block">
