@@ -17,3 +17,4 @@
 - [x] Add a floating circular CLAMO.AI shortcut on the home page and verify scrolling and link behavior.
 - [x] Replace the CLAMO.AI header lettering with the cropped uploaded logo and verify its fit.
 - [x] Make the CLAMO.AI logo background transparent and verify it against the header.
+- [x] Put the transparent logo in the floating AI badge, remove its arrow, and align it to the right edge.
