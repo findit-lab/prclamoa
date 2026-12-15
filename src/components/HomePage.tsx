@@ -328,6 +328,21 @@ export function HomePage({ locale = "ko" }: { locale?: Locale }) {
         )}
       </nav>
 
+      <Link
+        to="/clamo-ai"
+        aria-label="CLAMO.AI — 패션 마케팅 AX 컨설팅"
+        className="group fixed bottom-5 right-5 z-40 flex h-[76px] w-[76px] flex-col items-center justify-center rounded-full border border-neon-signal/40 bg-deep-ink text-neon-signal shadow-neon-system transition-transform duration-300 hover:-translate-y-1 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neon-signal md:bottom-8 md:right-8 md:h-24 md:w-24"
+      >
+        <span className="text-[8px] font-bold tracking-[0.24em] md:text-[9px]">CLAMO</span>
+        <span className="font-display text-[30px] leading-none tracking-[-0.06em] md:text-[38px]">AI</span>
+        <span
+          aria-hidden="true"
+          className="material-symbols-outlined absolute right-3 top-3 text-[13px] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 md:right-4 md:top-4 md:text-[15px]"
+        >
+          north_east
+        </span>
+      </Link>
+
       <main id="top" className="pt-[66px] md:pt-[82px]">
         {/* Hero */}
         <section className="relative overflow-hidden bg-deep-ink text-surface px-5 md:px-16 py-16 md:py-28">

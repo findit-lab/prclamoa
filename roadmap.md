@@ -14,3 +14,4 @@
 - [x] Build the CLAMO.AI one-page site with CLAMOA colors and a dedicated tech design system.
 - [x] Add CLAMO.AI home banner, footer link, SEO metadata, structured data, and sitemap entry.
 - [x] Verify desktop/mobile layouts, accessibility states, metadata, typecheck, and build without publishing.
+- [x] Add a floating circular CLAMO.AI shortcut on the home page and verify scrolling and link behavior.
