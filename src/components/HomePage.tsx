@@ -332,16 +332,16 @@ export function HomePage({ locale = "ko" }: { locale?: Locale }) {
       <Link
         to="/clamo-ai"
         aria-label="CLAMO.AI — 패션 마케팅 AX 컨설팅"
-        className="fixed bottom-5 right-0 z-40 flex h-[76px] w-[76px] flex-col items-center justify-center rounded-full border border-neon-signal/40 bg-deep-ink text-neon-signal shadow-neon-system transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-neon-signal md:bottom-8 md:h-24 md:w-24"
+        className="fixed bottom-[calc(1rem_+_env(safe-area-inset-bottom,0px))] right-0 z-40 flex h-16 w-16 touch-manipulation flex-col items-center justify-center rounded-full border border-neon-signal/40 bg-deep-ink text-neon-signal shadow-neon-system transition-transform duration-300 md:hover:-translate-y-1 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-neon-signal md:bottom-8 md:h-24 md:w-24"
       >
         <img
           src={clamoAiLogo.url}
           alt=""
           width={1206}
           height={174}
-          className="mb-1 h-auto w-14 object-contain md:mb-1.5 md:w-[72px]"
+          className="mb-1 h-auto w-12 object-contain md:mb-1.5 md:w-[72px]"
         />
-        <span className="font-display text-[30px] leading-none tracking-[-0.06em] md:text-[38px]">AI</span>
+        <span className="font-display text-[26px] leading-none tracking-[-0.06em] md:text-[38px]">AI</span>
       </Link>
 
       <main id="top" className="pt-[66px] md:pt-[82px]">
