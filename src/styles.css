@@ -138,17 +138,72 @@
 }
 
 @keyframes system-scan {
-  from { transform: translateY(0); }
+  from { transform: translateY(-6rem); }
   to { transform: translateY(70vh); }
+}
+
+.system-scan-laser {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in srgb, var(--color-neon-signal) 2%, transparent) 35%,
+    color-mix(in srgb, var(--color-neon-signal) 12%, transparent) 78%,
+    color-mix(in srgb, var(--color-neon-signal) 24%, transparent) 100%
+  );
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--color-neon-signal) 24%, transparent));
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.system-scan-laser::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 2px;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 7px,
+    color-mix(in srgb, var(--color-neon-signal) 8%, transparent) 7px,
+    color-mix(in srgb, var(--color-neon-signal) 34%, transparent) 8px,
+    transparent 8px,
+    transparent 12px
+  );
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 82%);
+  mask-image: linear-gradient(to bottom, transparent, black 82%);
+}
+
+.system-scan-laser::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--color-neon-signal) 12%,
+    var(--color-surface) 48%,
+    var(--color-surface) 52%,
+    var(--color-neon-signal) 88%,
+    transparent
+  );
+  box-shadow:
+    0 0 4px var(--color-neon-signal),
+    0 0 14px color-mix(in srgb, var(--color-neon-signal) 80%, transparent),
+    0 0 34px color-mix(in srgb, var(--color-neon-signal) 48%, transparent),
+    0 -8px 26px color-mix(in srgb, var(--color-neon-signal) 24%, transparent);
 }
 
 @utility animate-system-scan {
   animation: system-scan 9s linear infinite;
+  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-system-scan {
     animation: none;
+    transform: translateY(-6rem);
   }
 }
 

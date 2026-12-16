@@ -94,7 +94,9 @@ export function ClamoAiPage() {
       </header>
 
       <section className="tech-grid relative border-b border-tech-line px-5 py-16 md:px-16 md:py-24">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-px animate-system-scan bg-neon-signal/40" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-24 animate-system-scan" aria-hidden="true">
+          <div className="system-scan-laser absolute inset-x-0 bottom-0 h-24" />
+        </div>
         <div className="relative mx-auto max-w-[1600px]">
           <div className="mb-10 flex items-center justify-between border-b border-tech-line pb-4 text-label-caps text-tech-muted md:mb-14">
             <span>[ CLAMOA / AI TRANSFORMATION UNIT ]</span>
