@@ -138,8 +138,8 @@
 }
 
 @keyframes system-scan {
-  from { transform: translateY(-6rem); }
-  to { transform: translateY(70vh); }
+  from { top: -6rem; }
+  to { top: 100%; }
 }
 
 .system-scan-laser {
@@ -197,13 +197,13 @@
 
 @utility animate-system-scan {
   animation: system-scan 9s linear infinite;
-  will-change: transform;
+  will-change: top;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-system-scan {
     animation: none;
-    transform: translateY(-6rem);
+    top: -6rem;
   }
 }
 

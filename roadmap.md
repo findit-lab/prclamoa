@@ -22,3 +22,4 @@
 - [x] Make the CLAMO.AI logo background transparent and verify it against the header.
 - [x] Put the transparent logo in the floating AI badge, remove its arrow, and align it to the right edge.
 - [x] Add layered laser trails and glow to the CLAMO.AI hero scan line while preserving the rest of the page.
+- [x] Extend the laser scan through the full hero grid to just below its bottom edge.
