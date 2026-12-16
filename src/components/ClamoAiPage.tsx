@@ -109,7 +109,7 @@ export function ClamoAiPage() {
             <div className="col-span-12 lg:col-span-8">
               <p className="mb-5 text-label-caps text-neon-signal">FASHION MARKETING, POWERED BY AI</p>
               <h1 className="font-display text-[clamp(64px,15vw,220px)] leading-[0.78] tracking-[-0.065em]">
-                CLAMO<span className="text-neon-signal">.</span>AI
+                CLAMO<span className="text-tech-muted">.</span>AI
               </h1>
               <h2 className="mt-10 max-w-4xl font-display text-[clamp(32px,5vw,76px)] leading-[0.92] tracking-[-0.045em] md:mt-14">
                 REENGINEER<br />THE WAY FASHION<br /><span className="text-tech-muted">MARKETING WORKS.</span>
