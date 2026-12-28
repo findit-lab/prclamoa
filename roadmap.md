@@ -1,4 +1,9 @@
 # Current tasks
+- [x] Compare the uploaded Google AI Search manual against preview, published-site and Search Console evidence.
+- [x] Extend read-only checks for Google indexing/snippet controls and add offline regression tests.
+- [x] Correct shared image dimension metadata to match the existing image without changing its appearance.
+- [x] Update reusable SEO guidance and Claude Code authoring rules without changing design, tracking or contact delivery.
+- [x] Verify changes and deliver the applied/pending audit report without publishing or submitting inquiries.
 - [x] Add factual CLAMO.AI discovery summaries and fashion AI metadata/copy.
 - [x] Add shared visible AX FAQs and matching server-rendered FAQPage data.
 - [x] Verify SSR, FAQ interaction, desktop/mobile layout, existing tests and platform build checks without publishing or form submission.

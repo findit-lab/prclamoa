@@ -4,6 +4,7 @@ import argparse
 import concurrent.futures
 from html.parser import HTMLParser
 import json
+import re
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -22,7 +23,7 @@ class Page(HTMLParser):
         if tag == 'h1': self.h1 = True; self.h1s.append('')
         if tag == 'meta' and self.head:
             key = a.get('name') or a.get('property')
-            if key: self.meta.setdefault(key, []).append(a.get('content', ''))
+            if key: self.meta.setdefault(key.lower(), []).append(a.get('content', ''))
         if tag == 'link' and self.head:
             if a.get('rel') == 'canonical': self.canonicals.append(a.get('href', ''))
             if a.get('rel') == 'alternate' and a.get('hreflang'):
@@ -43,9 +44,26 @@ def read(url):
     try:
         request = urllib.request.Request(url, headers={'User-Agent': 'SEO-ReadOnly-Audit/1.0'})
         with urllib.request.urlopen(request, timeout=25) as response:
-            return response.status, response.read().decode('utf-8', errors='replace'), response.url
-    except urllib.error.HTTPError as error: return error.code, '', url
-    except Exception as error: return 0, str(error), url
+            return response.status, response.read().decode('utf-8', errors='replace'), response.url, response.headers.get_all('X-Robots-Tag', [])
+    except urllib.error.HTTPError as error: return error.code, '', url, error.headers.get_all('X-Robots-Tag', [])
+    except Exception as error: return 0, str(error), url, []
+
+def search_directive_checks(page, headers):
+    """Read Google-applicable controls; absence of controls is not proof of indexing."""
+    controls = page.meta.get('robots', []) + page.meta.get('googlebot', [])
+    for header in headers:
+        # A bot prefix applies to the remainder of this header; numeric values are not prefixes.
+        scoped = re.match(r'^\s*([a-z][a-z0-9_-]*)\s*:\s*(.*)$', header, re.I)
+        if scoped and scoped.group(1).lower() not in ('max-snippet', 'max-image-preview', 'max-video-preview', 'unavailable_after'):
+            if scoped.group(1).lower() != 'googlebot':
+                continue
+            header = scoped.group(2)
+        controls.append(header)
+    tokens = [token.strip().lower() for control in controls for token in control.split(',')]
+    return {
+        'indexable_sitemap_entry': not any(t in ('noindex', 'none') for t in tokens),
+        'search_snippet_allowed': not any(t in ('nosnippet', 'none') or re.fullmatch(r'max-snippet\s*:\s*0', t) for t in tokens),
+    }
 
 def main():
     args = argparse.ArgumentParser(description=__doc__)
@@ -53,7 +71,7 @@ def main():
     args.add_argument('--canonical-base', required=True, help='Expected public canonical origin')
     args.add_argument('--limit', type=int, default=0, help='0 audits every sitemap URL')
     opt = args.parse_args(); base = opt.base.rstrip('/'); canonical = opt.canonical_base.rstrip('/')
-    status, xml, _ = read(base + '/sitemap.xml')
+    status, xml, _, _ = read(base + '/sitemap.xml')
     if status != 200: raise SystemExit('Sitemap unavailable: ' + str(status))
     root = ET.fromstring(xml)
     urls = [x.text for x in root.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc') if x.text]
@@ -61,7 +79,7 @@ def main():
     if opt.limit: urls = urls[:opt.limit]
     def audit(url):
         path = urllib.parse.urlsplit(url).path or '/'
-        code, html, final = read(base + path); page = Page(); page.feed(html)
+        code, html, final, robot_headers = read(base + path); page = Page(); page.feed(html)
         expected = canonical + path
         schemas = []; invalid = 0
         for raw in page.schemas:
@@ -76,14 +94,15 @@ def main():
             'self_og_url': page.meta.get('og:url') == [expected],
             'ssr_h1': any(t.strip() for t in page.h1s),
             'html_lang': bool(page.lang),
-            'indexable_sitemap_entry': 'noindex' not in ','.join(page.meta.get('robots', [])).lower(),
+            **search_directive_checks(page, robot_headers),
             'head_jsonld_valid': invalid == 0,
         }
         is_home = path in ['/', '/en', '/ja', '/zh', '/vi', '/th']
         if is_home:
             websites = [s for s in schemas if isinstance(s, dict) and s.get('@type') == 'WebSite']
             tests['website_identity'] = len(websites) == 1 and websites[0].get('@id') == canonical + '/#website' and websites[0].get('publisher', {}).get('@id') == canonical + '/#organization'
-        return {'url': url, 'status': code, 'tests': tests, 'failed': [k for k, v in tests.items() if not v], 'alternates': page.alternates}
+        return {'url': url, 'status': code, 'tests': tests, 'failed': [k for k, v in tests.items() if not v], 'alternates': page.alternates,
+            'search_controls': {'robots': page.meta.get('robots', []), 'googlebot': page.meta.get('googlebot', []), 'x_robots_tag': robot_headers}}
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool: pages = list(pool.map(audit, urls))
     by_url = {p['url']: p for p in pages}; reciprocity = []; untested = []
     for p in pages:
@@ -95,8 +114,8 @@ def main():
                 reciprocity.append({'source': p['url'], 'target': target})
     files = {}
     for path in ['/robots.txt', '/llms.txt', '/llms-full.txt']:
-        code, text, _ = read(base + path); files[path] = {'status': code, 'nonempty': bool(text.strip())}
-    missing_code, _, _ = read(base + '/seo-audit-nonexistent-page-97ea6')
+        code, text, _, _ = read(base + path); files[path] = {'status': code, 'nonempty': bool(text.strip())}
+    missing_code, _, _, _ = read(base + '/seo-audit-nonexistent-page-97ea6')
     total = sum(len(p['tests']) for p in pages); passed = sum(sum(p['tests'].values()) for p in pages)
     print(json.dumps({'fetch_origin': base, 'canonical_origin': canonical,
         'scope': 'HTTP and server HTML only; not Google indexing, rich-result eligibility, CWV or AI citations',

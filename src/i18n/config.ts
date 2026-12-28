@@ -131,7 +131,7 @@ export function ogLocaleAlternates(current: Locale, within: readonly Locale[] = 
     }));
 }
 
-/** Absolute, share-sized (1200x630) social preview image. */
+/** Absolute social preview image; dimensions match the existing image bytes. */
 export const OG_IMAGE_URL =
   "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/d0eb9144-01b3-4e9b-9a42-32d0d432ffc0";
 
@@ -149,8 +149,8 @@ const OG_IMAGE_ALT: Record<Locale, string> = {
 export function socialImageMeta(locale: Locale) {
   return [
     { property: "og:image", content: OG_IMAGE_URL },
-    { property: "og:image:width", content: "1200" },
-    { property: "og:image:height", content: "630" },
+    { property: "og:image:width", content: "1344" },
+    { property: "og:image:height", content: "768" },
     { property: "og:image:alt", content: OG_IMAGE_ALT[locale] },
     { property: "og:site_name", content: "CLAMOA" },
     { name: "twitter:image", content: OG_IMAGE_URL },

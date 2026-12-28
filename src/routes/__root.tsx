@@ -115,8 +115,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/d0eb9144-01b3-4e9b-9a42-32d0d432ffc0",
       },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
+      { property: "og:image:width", content: "1344" },
+      { property: "og:image:height", content: "768" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "CLAMOA — Fashion PR Agency Seoul" },
       { name: "twitter:description", content: "FASHION PR, WE MAKE BRANDS VISIBLE" },

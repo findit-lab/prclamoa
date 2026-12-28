@@ -12,6 +12,9 @@ Write and maintain blog articles as Markdown under `content/blog/<locale>/<slug>
 - Localize terminology and CTA naturally in each language. Do not silently publish a Korean article on a foreign-language route.
 - Set `status: draft` for unfinished or unreviewed work. Only validated `published` posts enter public data. Do not change `updatedAt` without a significant content edit.
 - Do not edit `src/data/blog/generated.ts` directly. Do not change unrelated design, contact delivery, analytics, UTM tracking, or publishing settings.
+- Prioritize original, useful fashion-brand guidance grounded in supplied first-hand experience. Ask for missing case evidence; do not manufacture it or mass-produce query-variation articles.
+- AI-assisted drafts require factual and source review before publication. Use headings for readers, not forced chunk sizes, keyword quotas, or AI-only hidden content.
+- Google Search does not use llms.txt for visibility or rankings, and no special AI schema is required. Keep accurate existing structured data; do not add FAQs solely for AI search.
 
 ## Commands
 ```bash
